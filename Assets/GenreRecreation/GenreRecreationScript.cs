@@ -77,6 +77,7 @@ public class GenreRecreationScript : MonoBehaviour {
 				if(playCoroutine != null)
 				{
 					SwitchButtonStates[j] = !SwitchButtonStates[j];
+					Cursors[j].SetActive(SwitchButtonStates[j]);
 					SwitchButtons[j].transform.Find("SwitchIcon").gameObject.GetComponent<Renderer>().sharedMaterial = SwitchButtonStates[j] ? IconMats[1] : IconMats[0];
 				}
 				return false;
@@ -169,7 +170,7 @@ public class GenreRecreationScript : MonoBehaviour {
 			}
 		}
 	}
-
+	GameObject[] Cursors = new GameObject[4];
 	void Start () {
 		ModuleSelectable = GetComponent<KMSelectable>();
 		for(int i = 0; i < 4; i++)
@@ -177,6 +178,7 @@ public class GenreRecreationScript : MonoBehaviour {
 			ButtonGrids[i] = new List<List<Button>>();
 			ButtonHolders[i].transform.localPosition = new Vector3(0.0744f, -0.01f, 0.0348f - (i * 0.0281f));
 			ButtonHolders[i].transform.localScale = GridMainPageScale;
+			Cursors[i] = Instantiate(Cursor, CursorHolder.transform);
 		}
 		CursorHolder.transform.localPosition = new Vector3(0.0744f, -0.01f, 0.035f);
 		CursorHolder.transform.localScale = new Vector3(GridMainPageScale.x, GridMainPageScale.y, 0.11f);
@@ -346,10 +348,10 @@ public class GenreRecreationScript : MonoBehaviour {
 		{
 			//How many characters along the buttonSpacing string the cursor is
 			int currentIndex = 0;
-			Cursor.transform.localPosition = new Vector3(1 - (2 / Hsteps), 0.0218f, 0.5f);
-			Cursor.transform.localScale = new Vector3(0.4f / Hsteps, 1f, 0.105f);
 			for(int i = 0; i < 4; i++)
 			{
+				Cursors[i].transform.localPosition = new Vector3(1 - (2 / Hsteps), 0.0218f, 0.1f + (i * 0.257f));
+				Cursors[i].transform.localScale = new Vector3(0.4f / Hsteps, 1f, 0.026f);
 				foreach(List<Button> row in ButtonGrids[i])
 				{
 					if(row[currentIndex].state && SwitchButtonStates[i])
@@ -370,10 +372,10 @@ public class GenreRecreationScript : MonoBehaviour {
 				if(buttonSpacing[currentIndex] == 'b')
 				{
 					string pastChars = buttonSpacing.Substring(0, currentIndex);
-					Cursor.transform.localPosition = new Vector3(1 - (((4 * pastChars.Count(c => c == 'b')) + pastChars.Count(c => c == ' ') + 2) / Hsteps), 0.0218f, 0.5f);
-					Cursor.transform.localScale = new Vector3(0.4f / Hsteps, 1f, 0.105f);
 					for(int i = 0; i < 4; i++)
 					{
+						Cursors[i].transform.localPosition = new Vector3(1 - (((4 * pastChars.Count(c => c == 'b')) + pastChars.Count(c => c == ' ') + 2) / Hsteps), 0.0218f, 0.1f + (i * 0.257f));
+						Cursors[i].transform.localScale = new Vector3(0.4f / Hsteps, 1f, 0.026f);
 						foreach(List<Button> row in ButtonGrids[i])
 						{
 							if(row[currentIndex - pastChars.Count(c => c == ' ')].state && SwitchButtonStates[i])
