@@ -1,0 +1,10 @@
+{
+  "name": "GenreRecreation-Editor",
+  "references": [
+    "GenreRecreation"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": []
+}
