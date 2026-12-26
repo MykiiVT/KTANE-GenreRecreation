@@ -21,6 +21,7 @@ GameObject:
   - component: {fileID: 4755148578947356}
   - component: {fileID: 33754514888940144}
   - component: {fileID: 23143939813859360}
+  - component: {fileID: 114156268918964138}
   m_Layer: 0
   m_Name: Main
   m_TagString: Untagged
@@ -157,6 +158,7 @@ GameObject:
   - component: {fileID: 33242680237391972}
   - component: {fileID: 64025340849283308}
   - component: {fileID: 23798227956001836}
+  - component: {fileID: 114594618064678686}
   m_Layer: 0
   m_Name: SwitchIcon
   m_TagString: Untagged
@@ -276,6 +278,7 @@ GameObject:
   serializedVersion: 5
   m_Component:
   - component: {fileID: 4481901854888646}
+  - component: {fileID: 82040811902941274}
   - component: {fileID: 114624627642267896}
   - component: {fileID: 114773136572423250}
   - component: {fileID: 114153647472619020}
@@ -417,6 +420,7 @@ GameObject:
   - component: {fileID: 4238706382548574}
   - component: {fileID: 33742366230466020}
   - component: {fileID: 23635504003833466}
+  - component: {fileID: 114616941422933868}
   m_Layer: 0
   m_Name: Back
   m_TagString: Untagged
@@ -484,6 +488,7 @@ GameObject:
   - component: {fileID: 33562382222970954}
   - component: {fileID: 64094139961568354}
   - component: {fileID: 23981479831667790}
+  - component: {fileID: 114359028178822202}
   m_Layer: 0
   m_Name: SwitchIcon
   m_TagString: Untagged
@@ -758,6 +763,7 @@ GameObject:
   - component: {fileID: 33531336704999830}
   - component: {fileID: 64170258919587798}
   - component: {fileID: 23007276233215700}
+  - component: {fileID: 114237321643887152}
   m_Layer: 0
   m_Name: SwitchIcon
   m_TagString: Untagged
@@ -844,6 +850,7 @@ GameObject:
   - component: {fileID: 33460488394388672}
   - component: {fileID: 64111866086583030}
   - component: {fileID: 23877493433570478}
+  - component: {fileID: 114060166049930012}
   m_Layer: 0
   m_Name: SwitchIcon
   m_TagString: Untagged
@@ -862,6 +869,7 @@ GameObject:
   - component: {fileID: 33770874212716918}
   - component: {fileID: 64784462505983358}
   - component: {fileID: 23202838034357758}
+  - component: {fileID: 114756494521723672}
   m_Layer: 0
   m_Name: SwitchIcon
   m_TagString: Untagged
@@ -984,24 +992,6 @@ GameObject:
   - component: {fileID: 114554877009056504}
   m_Layer: 0
   m_Name: Drums_Switch
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!1 &1741636788625546
-GameObject:
-  m_ObjectHideFlags: 1
-  m_PrefabParentObject: {fileID: 0}
-  m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 5
-  m_Component:
-  - component: {fileID: 4137293231787908}
-  - component: {fileID: 33729186759515130}
-  - component: {fileID: 64543340343090650}
-  - component: {fileID: 23549780902486572}
-  m_Layer: 0
-  m_Name: PlayCursor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1424,19 +1414,6 @@ Transform:
   m_Father: {fileID: 4481901854888646}
   m_RootOrder: 7
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!4 &4137293231787908
-Transform:
-  m_ObjectHideFlags: 1
-  m_PrefabParentObject: {fileID: 0}
-  m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1741636788625546}
-  m_LocalRotation: {x: -1.5818369e-14, y: -1, z: 0.00000014106499, w: 0.0000000754979}
-  m_LocalPosition: {x: 0, y: 0.0218, z: 0.5}
-  m_LocalScale: {x: 0.001, y: 1, z: 0.105}
-  m_Children: []
-  m_Father: {fileID: 4194473521007560}
-  m_RootOrder: 0
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &4137660578790050
 Transform:
   m_ObjectHideFlags: 1
@@ -1503,8 +1480,7 @@ Transform:
   m_LocalRotation: {x: 1.5818369e-14, y: 1, z: -0.00000014106499, w: 0.0000000754979}
   m_LocalPosition: {x: 0.078, y: -0.01, z: 0.0377}
   m_LocalScale: {x: 0.1556, y: 1, z: 0.116}
-  m_Children:
-  - {fileID: 4137293231787908}
+  m_Children: []
   m_Father: {fileID: 4481901854888646}
   m_RootOrder: 11
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -2905,40 +2881,6 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
---- !u!23 &23549780902486572
-MeshRenderer:
-  m_ObjectHideFlags: 1
-  m_PrefabParentObject: {fileID: 0}
-  m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1741636788625546}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_Materials:
-  - {fileID: 2100000, guid: fe199de8e7c6f0242ab5ab568f9de9f1, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_PreserveUVs: 1
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 0
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
 --- !u!23 &23552574738207228
 MeshRenderer:
   m_ObjectHideFlags: 1
@@ -3664,13 +3606,6 @@ MeshFilter:
   m_PrefabInternal: {fileID: 100100000}
   m_GameObject: {fileID: 1498855772274740}
   m_Mesh: {fileID: 4300000, guid: 5ab6c3be308beaa47b558e81d501cf7c, type: 3}
---- !u!33 &33729186759515130
-MeshFilter:
-  m_ObjectHideFlags: 1
-  m_PrefabParentObject: {fileID: 0}
-  m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1741636788625546}
-  m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!33 &33731270661906118
 MeshFilter:
   m_ObjectHideFlags: 1
@@ -3839,20 +3774,6 @@ MeshCollider:
   m_CookingOptions: 14
   m_SkinWidth: 0.01
   m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
---- !u!64 &64543340343090650
-MeshCollider:
-  m_ObjectHideFlags: 1
-  m_PrefabParentObject: {fileID: 0}
-  m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1741636788625546}
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Convex: 0
-  m_CookingOptions: 14
-  m_SkinWidth: 0.01
-  m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!64 &64784462505983358
 MeshCollider:
   m_ObjectHideFlags: 1
@@ -3915,6 +3836,86 @@ BoxCollider:
   serializedVersion: 2
   m_Size: {x: 0.88, y: 0.005, z: 0.16}
   m_Center: {x: 0, y: 0.012499999, z: 0}
+--- !u!82 &82040811902941274
+AudioSource:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1149392875961318}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 2
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+    - serializedVersion: 2
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 2
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 0
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 2
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 2
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 0
 --- !u!102 &102138540882409302
 TextMesh:
   serializedVersion: 3
@@ -4291,6 +4292,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   HighlightScale: {x: 1, y: 1, z: 1}
   OutlineAmount: 0
+--- !u!114 &114060166049930012
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1604797762683450}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1005838349, guid: 45b809be76fd7a3468b6f517bced6f28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ShaderNames:
+  - KT/Transparent/Mobile Diffuse Underlay200
 --- !u!114 &114073646756302932
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -4386,6 +4400,19 @@ MonoBehaviour:
   ModuleType: GenreRecreation
   ModuleDisplayName: Genre Recreation
   RequiresTimerVisibility: 0
+--- !u!114 &114156268918964138
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1005686395603362}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1005838349, guid: 45b809be76fd7a3468b6f517bced6f28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ShaderNames:
+  - KT/Mobile/DiffuseTint
 --- !u!114 &114182550861697670
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -4399,6 +4426,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ShaderNames:
   - KT/Mobile/DiffuseTint
+--- !u!114 &114237321643887152
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1495700823651726}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1005838349, guid: 45b809be76fd7a3468b6f517bced6f28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ShaderNames:
+  - KT/Transparent/Mobile Diffuse Underlay200
 --- !u!114 &114241028736661652
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -4541,6 +4581,19 @@ MonoBehaviour:
   m_Script: {fileID: -381104716, guid: 45b809be76fd7a3468b6f517bced6f28, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &114359028178822202
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1293116813944374}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1005838349, guid: 45b809be76fd7a3468b6f517bced6f28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ShaderNames:
+  - KT/Transparent/Mobile Diffuse Underlay200
 --- !u!114 &114360826160011578
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -4652,6 +4705,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Audio: {fileID: 114624627642267896}
+  audioSource: {fileID: 82040811902941274}
   SettingButtons:
   - {fileID: 114785762406069474}
   - {fileID: 114285869330276332}
@@ -4684,7 +4738,7 @@ MonoBehaviour:
   - {fileID: 1005686395603362}
   - {fileID: 1006033623202904}
   BackButton: {fileID: 114489164033392450}
-  Cursor: {fileID: 1741636788625546}
+  Cursor: {fileID: 1232616972446342, guid: 0232d2fa14a19a245b0d04998581e0c6, type: 2}
   CursorHolder: {fileID: 1320865667554042}
   SequencerButton: {fileID: 1966497674095824, guid: 2566630eac9ab5a479934d755a79717c,
     type: 2}
@@ -4699,73 +4753,136 @@ MonoBehaviour:
   IconMats:
   - {fileID: 2100000, guid: beef14ee63c76674793b315a456773fa, type: 2}
   - {fileID: 2100000, guid: f10a46da021ec4549b8ea40f69cc62a1, type: 2}
-  LeadSounds:
-  - {fileID: 8300000, guid: 1e556f25f094b694b9c2822a006ea1fc, type: 3}
-  - {fileID: 8300000, guid: b747abc68d1cca649b9521a6b886be90, type: 3}
-  - {fileID: 8300000, guid: 3230106c9ed5e9c42aeef6130ea3ead9, type: 3}
-  - {fileID: 8300000, guid: 66bb89690707852479347c0a3e964985, type: 3}
-  - {fileID: 8300000, guid: 44083ccabc66d64498b5f3b54eeb3226, type: 3}
-  - {fileID: 8300000, guid: 9885991dedbfec249953dc2efaf86e3b, type: 3}
-  - {fileID: 8300000, guid: 0dc82ca2268da884989072067728b12f, type: 3}
-  - {fileID: 8300000, guid: a3f2b55df1a3fdb4f9b82396c5fc558b, type: 3}
-  - {fileID: 8300000, guid: 36e36aa6d5fe0c74080f9cae2b404c8f, type: 3}
-  - {fileID: 8300000, guid: 99deebc12f444bc43a85c3f7b95d54cc, type: 3}
-  - {fileID: 8300000, guid: 90167a737cdf2f046be4d7a2eb39ce0c, type: 3}
-  - {fileID: 8300000, guid: eeff98062b144e14a9d9ee3be21e8c36, type: 3}
-  - {fileID: 8300000, guid: ca0b8ea966748584ba2f843f1dc27d90, type: 3}
-  - {fileID: 8300000, guid: f58a02bbaca38574d9ed05cdd18b3e73, type: 3}
-  - {fileID: 8300000, guid: 57eb9a8df4c8eff40a39a7cd4cef1020, type: 3}
-  - {fileID: 8300000, guid: 958c302c069c53c4abd2567b562168f3, type: 3}
-  - {fileID: 8300000, guid: cacb6c94804246842865df80c048e1fb, type: 3}
-  - {fileID: 8300000, guid: 31fd3cc5402c31449a3d04563b8b0e2f, type: 3}
-  ChordsSounds:
-  - {fileID: 8300000, guid: 5655da2408584d8438857423d899e8b0, type: 3}
-  - {fileID: 8300000, guid: 7cdf14bc459878e42a467daf339c9773, type: 3}
-  - {fileID: 8300000, guid: a4fbc50d75d4316449fe20d8ea4b5fd0, type: 3}
-  - {fileID: 8300000, guid: ddac70ad8f7a25548a4676ba9ced904e, type: 3}
-  - {fileID: 8300000, guid: c767502681381554aa4679b7db20a8b5, type: 3}
-  - {fileID: 8300000, guid: 91f45215524258a449684441ce182e2b, type: 3}
-  - {fileID: 8300000, guid: 30508feab41df8d4bae5aeb201665b2d, type: 3}
-  - {fileID: 8300000, guid: 3892898563e5bbe4787db700d618daf6, type: 3}
-  - {fileID: 8300000, guid: f9f8fddde6f7f0e47812ae0a49b57abf, type: 3}
-  - {fileID: 8300000, guid: a89d81797af48ba4982e39765e0d69b8, type: 3}
-  - {fileID: 8300000, guid: 3dcaeb5e6a1f9114795cd460ab30b15f, type: 3}
-  - {fileID: 8300000, guid: 0929d76606dcb8c499b12f286acf8eb7, type: 3}
-  - {fileID: 8300000, guid: 4f5c2e5b6e50d9d40a1039a689ae2160, type: 3}
-  - {fileID: 8300000, guid: ee2485503cd69aa4399d543a5db46ce5, type: 3}
-  - {fileID: 8300000, guid: 4d7ee3d7e72a38c4e9b39393c9837f9e, type: 3}
-  - {fileID: 8300000, guid: 5f57b49cbbac76b40901583b8f6f5e53, type: 3}
-  - {fileID: 8300000, guid: efc4f07cb7e0d374396ca2bad2799110, type: 3}
-  - {fileID: 8300000, guid: 64bee70c7094ac24bb0fef2af3b723fe, type: 3}
-  BassSounds:
-  - {fileID: 8300000, guid: 4d5c44a48e9c22046b95235c586f444a, type: 3}
-  - {fileID: 8300000, guid: 7ebb999578a85fe41933d5acc628325f, type: 3}
-  - {fileID: 8300000, guid: 17192e4126e273141818d6cfe63eeac4, type: 3}
-  - {fileID: 8300000, guid: fc2c295691ebd064a9f932de855a78c8, type: 3}
-  - {fileID: 8300000, guid: ee7439fa8207712449130e62dd9af654, type: 3}
-  - {fileID: 8300000, guid: bd81b36f79aa4d245a8ea6bb79f896a0, type: 3}
-  - {fileID: 8300000, guid: 9bd64dc1b28d27e498da8c98a6040dcc, type: 3}
-  - {fileID: 8300000, guid: 02f44c6de1e8abf4b82c029558505349, type: 3}
-  - {fileID: 8300000, guid: dd96bf3a8036be0469dc043013dbdf04, type: 3}
-  - {fileID: 8300000, guid: 145f41362c519bd4fa8603c10ce1eda7, type: 3}
-  - {fileID: 8300000, guid: 7ab291393cb79134faf87e4f42eee829, type: 3}
-  - {fileID: 8300000, guid: 4cca69dae455e004c99b53588e30bc8b, type: 3}
-  - {fileID: 8300000, guid: 0839b14730e589b4ab8164a3e064a968, type: 3}
-  - {fileID: 8300000, guid: ea8d5cae49fbad048a17431340e32e6b, type: 3}
-  - {fileID: 8300000, guid: 25211ede832b4f549a3fba543ba79a27, type: 3}
-  - {fileID: 8300000, guid: 7cd7ee9879b2ad94d896d797cac83f4b, type: 3}
-  - {fileID: 8300000, guid: 1db026cc385e9fd45887231e874054a6, type: 3}
-  - {fileID: 8300000, guid: 87cc221d69d78fa44ae6b359d19b6306, type: 3}
-  DrumsSounds:
-  - {fileID: 8300000, guid: e565b25f3bcd71946b6b5cb625f0d704, type: 3}
-  - {fileID: 8300000, guid: 02a3915c4984f3c4fb9cf0ab08db67fa, type: 3}
-  - {fileID: 8300000, guid: a09d9be3d394f7e45baee2a7e74936cc, type: 3}
-  - {fileID: 8300000, guid: 9d78233e20d10a544a676ec21cc30dd3, type: 3}
-  - {fileID: 8300000, guid: 5bd630253985bb1438cb7e404041d8d1, type: 3}
-  - {fileID: 8300000, guid: 35d6e0e5d8a615f4eb74ffd307f712db, type: 3}
-  - {fileID: 8300000, guid: dcfcc9b46cfc0a647a6bb8387582487d, type: 3}
-  - {fileID: 8300000, guid: 4d8462a903bf5de4a994d56bf2fadeb8, type: 3}
-  - {fileID: 8300000, guid: eeb876d124d4b9546b552a93e357b777, type: 3}
+  TrumpetSounds:
+  - {fileID: 8300000, guid: 8926ab14e0ef22a4d8fc73ab110fbd86, type: 3}
+  - {fileID: 8300000, guid: ee9207cc63edc0846b5c469fc889655a, type: 3}
+  - {fileID: 8300000, guid: f845341ddfd359e47b0afffc4e3f7daa, type: 3}
+  - {fileID: 8300000, guid: 6f732f875a91ce3478df7ace555008b4, type: 3}
+  - {fileID: 8300000, guid: 12fb34ca3651dcb4c9ca71539c73ac42, type: 3}
+  - {fileID: 8300000, guid: 9469f5d20556c134da00bcaea9564ef8, type: 3}
+  - {fileID: 8300000, guid: 08351e1f95268d14297a94f85c5bea46, type: 3}
+  - {fileID: 8300000, guid: 9c2e01b4c95698d4eae4988c399ec9d5, type: 3}
+  - {fileID: 8300000, guid: c6f444518e37b854ab9c0ab387410cdd, type: 3}
+  - {fileID: 8300000, guid: b60a5d15db29cd44395e1014ef34a461, type: 3}
+  - {fileID: 8300000, guid: 686d428b12edbdb47b8b90f2ec9d2684, type: 3}
+  - {fileID: 8300000, guid: 01b810dd26aa79949b6242a8bec3ad6b, type: 3}
+  - {fileID: 8300000, guid: 58ee0eaff6d34b846a3872b39832f2c5, type: 3}
+  - {fileID: 8300000, guid: 6067c5caaf7b06e4b87a71b95ee6843a, type: 3}
+  - {fileID: 8300000, guid: 4ad925881da6467459a6451daf5bd9b2, type: 3}
+  - {fileID: 8300000, guid: 6d9b945579c9a3748a7bc5342258cd23, type: 3}
+  - {fileID: 8300000, guid: 582aa145b1a94c34f8133f1b8dfd1787, type: 3}
+  - {fileID: 8300000, guid: 1d2fe0fb367189747a31513dd4533307, type: 3}
+  VocalistSounds:
+  - {fileID: 8300000, guid: 224ed6fd6ab748b41947a7b8846b0614, type: 3}
+  - {fileID: 8300000, guid: 67454bb3f23831d4494637063f187075, type: 3}
+  - {fileID: 8300000, guid: f71a25b7ce091b041be2d9ae3d003fb6, type: 3}
+  - {fileID: 8300000, guid: ad63050747db5774b9f3c561373b6ae2, type: 3}
+  - {fileID: 8300000, guid: 3fb3ccb4f32aa5e48ba26e8f4f66d465, type: 3}
+  - {fileID: 8300000, guid: 840306a3742ff384599489405b7d643c, type: 3}
+  - {fileID: 8300000, guid: bc180db0c804c814eaec482309a3c019, type: 3}
+  - {fileID: 8300000, guid: d31be8a4abc96024bb9c39eff1ff9a21, type: 3}
+  - {fileID: 8300000, guid: 4b5b00cc145f2ff4d8f189e7bb111426, type: 3}
+  - {fileID: 8300000, guid: 8fa64a59de2a7b7428686156a2651466, type: 3}
+  - {fileID: 8300000, guid: df13e210400c6a440bfd155a7f520553, type: 3}
+  - {fileID: 8300000, guid: 34f042ff24112bb47acb90bcb86e8248, type: 3}
+  - {fileID: 8300000, guid: 3a9ff5e5212935044a1b1e2c56d6e854, type: 3}
+  - {fileID: 8300000, guid: f016a04e4ddeb404e94a2a7deef6e89a, type: 3}
+  - {fileID: 8300000, guid: 5223295f87cd74648a69451e4c58d0d1, type: 3}
+  - {fileID: 8300000, guid: a7d29fd1169f2194ca644f4dd41eb327, type: 3}
+  - {fileID: 8300000, guid: 56cdd5bef0dd71245b6df678fd7ec21d, type: 3}
+  - {fileID: 8300000, guid: 5ee40d056bcc0ac40be72027f8315501, type: 3}
+  CleanGuitSounds:
+  - {fileID: 8300000, guid: 1234ffbb63a0aee49bbf4eede1109b01, type: 3}
+  - {fileID: 8300000, guid: 3097d2a2bfa663246a85765f5de55b11, type: 3}
+  - {fileID: 8300000, guid: f3c1f8ff8bba2ca40bf93240416b742e, type: 3}
+  - {fileID: 8300000, guid: b2276f1e73d450c40bb08baeb1b0dda6, type: 3}
+  - {fileID: 8300000, guid: 5071641dbfa6a2a41bbe3ba3de63cc7d, type: 3}
+  - {fileID: 8300000, guid: 33606b84a19027b4b897ca16913925d3, type: 3}
+  - {fileID: 8300000, guid: c32df747e373ebd4e9c0c55b4aa363af, type: 3}
+  - {fileID: 8300000, guid: 85b567b1aacf35b48876d1fbac5ae796, type: 3}
+  - {fileID: 8300000, guid: cdad08b10ce69094198f178d87ad0aa3, type: 3}
+  - {fileID: 8300000, guid: b0460c33cf8222141942518e143ece3c, type: 3}
+  - {fileID: 8300000, guid: 263082a994f505e4f811db9afa42c2ae, type: 3}
+  - {fileID: 8300000, guid: c5590f6b582ce914eb49b9741257baf6, type: 3}
+  - {fileID: 8300000, guid: e3fd39c2d6d736442a847c508f9a0082, type: 3}
+  - {fileID: 8300000, guid: bb9a76bd035471143b70dea8047001ea, type: 3}
+  - {fileID: 8300000, guid: b7c2ee26ecab1314cb715ec69d590f02, type: 3}
+  - {fileID: 8300000, guid: a37b65a6508ba514d9606c653e356aee, type: 3}
+  - {fileID: 8300000, guid: 4b878350601d73b40a9f149d2d6237b8, type: 3}
+  - {fileID: 8300000, guid: 03283fed62b78b744a5a1cf52f083ba9, type: 3}
+  LeadPianoSounds:
+  - {fileID: 8300000, guid: b8d7600c5f1c70b4c96362c4dc705cb6, type: 3}
+  - {fileID: 8300000, guid: 034058a09746e5645938627f3e93a9ae, type: 3}
+  - {fileID: 8300000, guid: f7f0a469a19a5f241bf9854e2b204863, type: 3}
+  - {fileID: 8300000, guid: 35015dfedc5b7dd4b8620ea98e1e8a9f, type: 3}
+  - {fileID: 8300000, guid: 99c8d9e92cf367f4094437c63b01a463, type: 3}
+  - {fileID: 8300000, guid: 10fd6e7938370214097f98f226f40208, type: 3}
+  - {fileID: 8300000, guid: 67715be7225626640b793137413f3e6f, type: 3}
+  - {fileID: 8300000, guid: 86b1229c082eac34ebed5e2614d41a70, type: 3}
+  - {fileID: 8300000, guid: 9c82debc7fab78a40a6e79c671e99f3e, type: 3}
+  - {fileID: 8300000, guid: 11e851f64d73d8a41ade56d73b853b37, type: 3}
+  - {fileID: 8300000, guid: fce226f029d9d0f47ad12a7ab9b892c0, type: 3}
+  - {fileID: 8300000, guid: ff23d801e4722bf48b752ac4a3850b51, type: 3}
+  - {fileID: 8300000, guid: 37e94de5d964ac347948bfce94359e35, type: 3}
+  - {fileID: 8300000, guid: fc24a859c3d695c4abe2438e5fc6091c, type: 3}
+  - {fileID: 8300000, guid: 426c984d2d1208441ac072f6aacf6250, type: 3}
+  - {fileID: 8300000, guid: c4d623be7b6d30b4eb2347b2e485d193, type: 3}
+  - {fileID: 8300000, guid: 79aaadcbc43d8654b98d321f1a1c1986, type: 3}
+  - {fileID: 8300000, guid: aa0609b24aeac684aa978b06701ea1a7, type: 3}
+  ClarinetSounds: []
+  OrganSounds: []
+  DistGuitSounds: []
+  ChordsPianoSounds:
+  - {fileID: 8300000, guid: c829854354736ca45b99469fc88d119a, type: 3}
+  - {fileID: 8300000, guid: 78988e3737672c749a4fa33c9e6d307c, type: 3}
+  - {fileID: 8300000, guid: 5ac43b86733db764ba258ebb030403b4, type: 3}
+  - {fileID: 8300000, guid: e10012c507f28da42acea51905f4b8ba, type: 3}
+  - {fileID: 8300000, guid: ed02b190188b80e4fbbbf0412b1ef063, type: 3}
+  - {fileID: 8300000, guid: ea3ee261f3a5c82428626a3ec93e30fb, type: 3}
+  - {fileID: 8300000, guid: d674cd7308a41234db415c1860b9c78a, type: 3}
+  - {fileID: 8300000, guid: 9f2a71e1c56db3f4ba2f46ead171f595, type: 3}
+  - {fileID: 8300000, guid: c27516e20871bf846a88cd7456ce92e5, type: 3}
+  - {fileID: 8300000, guid: c232f0a05fadf4d4cb275efe1f5dea73, type: 3}
+  - {fileID: 8300000, guid: 01b71845049317043b345538b2c8d31f, type: 3}
+  - {fileID: 8300000, guid: 1d85b6439311e134296fa177f02ce657, type: 3}
+  - {fileID: 8300000, guid: b8d7600c5f1c70b4c96362c4dc705cb6, type: 3}
+  - {fileID: 8300000, guid: 034058a09746e5645938627f3e93a9ae, type: 3}
+  - {fileID: 8300000, guid: f7f0a469a19a5f241bf9854e2b204863, type: 3}
+  - {fileID: 8300000, guid: 35015dfedc5b7dd4b8620ea98e1e8a9f, type: 3}
+  - {fileID: 8300000, guid: 99c8d9e92cf367f4094437c63b01a463, type: 3}
+  - {fileID: 8300000, guid: 10fd6e7938370214097f98f226f40208, type: 3}
+  BassGuitSounds: []
+  UprightSounds: []
+  BassPianoSounds:
+  - {fileID: 8300000, guid: 1194233b96bb67845ae34ee84cd89df8, type: 3}
+  - {fileID: 8300000, guid: a565aa2a30a2bc04f8fc7f46e5b06965, type: 3}
+  - {fileID: 8300000, guid: c99d2a4262599be4c8ae55205526af2b, type: 3}
+  - {fileID: 8300000, guid: 22ff5ec4a954ddd4f8a0c79fc56a7d2e, type: 3}
+  - {fileID: 8300000, guid: d1230b63d1a27634aa538e4f110ed940, type: 3}
+  - {fileID: 8300000, guid: 0779b15ccbed6704ea56274d72c15a6d, type: 3}
+  - {fileID: 8300000, guid: 7cfa8187da2d25e43b6f911d30207bc1, type: 3}
+  - {fileID: 8300000, guid: e2360960708f1cd4f9cde24a9a74b631, type: 3}
+  - {fileID: 8300000, guid: baf4cb171c325d34caa7ff52baee58c4, type: 3}
+  - {fileID: 8300000, guid: 08c01b4b00e5e22409087350576f9623, type: 3}
+  - {fileID: 8300000, guid: 3ae2a80926e432d43b6bdeb897616169, type: 3}
+  - {fileID: 8300000, guid: c5d40e1e833122c4cbf96e825e25a991, type: 3}
+  - {fileID: 8300000, guid: 8db334779b1b414408fe6364ca4fdaab, type: 3}
+  - {fileID: 8300000, guid: 28508350bf3e9694aa9033e3097ed403, type: 3}
+  - {fileID: 8300000, guid: dc072b5b9a25dc946ad2192fe24d871d, type: 3}
+  - {fileID: 8300000, guid: 85f6925a1b7696046a50294a48ab642d, type: 3}
+  - {fileID: 8300000, guid: 53ddd8bec1089ac4eab9452a2036f3cc, type: 3}
+  - {fileID: 8300000, guid: 7744040bd05b02b42a45fafbf6d4d047, type: 3}
+  AcouDrumsSounds:
+  - {fileID: 8300000, guid: c77a158487955e4408f43e63734c5f62, type: 3}
+  - {fileID: 8300000, guid: 30de4569ff2bd7847bf1ab36b4111e7f, type: 3}
+  - {fileID: 8300000, guid: c3cecb714c0f440488c60eee63684d1f, type: 3}
+  - {fileID: 8300000, guid: 35b05842c4465084ea97ef74d8a92c37, type: 3}
+  - {fileID: 8300000, guid: 2260f4d6b28b3464d85c6d3acb1357c5, type: 3}
+  - {fileID: 8300000, guid: 48e7979f23815d54bb286e435013c264, type: 3}
+  - {fileID: 8300000, guid: 6a017ce97fb94514194cac083bef040a, type: 3}
+  - {fileID: 8300000, guid: 808f54f49f24b3d4b8214792a13468bc, type: 3}
+  - {fileID: 8300000, guid: 7d1e8eb3dbc4e9c48ab7bda420acf32c, type: 3}
+  ElecDrumsSounds: []
 --- !u!114 &114426589742543120
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -4923,6 +5040,19 @@ MonoBehaviour:
   AllowSelectionWrapY: 0
   ForceSelectionHighlight: 0
   ForceInteractionHighlight: 0
+--- !u!114 &114594618064678686
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1100014676195800}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1005838349, guid: 45b809be76fd7a3468b6f517bced6f28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ShaderNames:
+  - KT/Transparent/Mobile Diffuse Underlay200
 --- !u!114 &114598692624373518
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -4975,6 +5105,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ShaderNames:
   - KT/Mobile/DiffuseTint
+--- !u!114 &114616941422933868
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1258119658350108}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1005838349, guid: 45b809be76fd7a3468b6f517bced6f28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ShaderNames:
+  - Legacy Shaders/Diffuse
 --- !u!114 &114617927531641304
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -5147,6 +5290,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ShaderNames:
   - GUI/KT 3D Text Diffuse
+--- !u!114 &114756494521723672
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1619935763129122}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1005838349, guid: 45b809be76fd7a3468b6f517bced6f28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ShaderNames:
+  - KT/Transparent/Mobile Diffuse Underlay200
 --- !u!114 &114770336551850404
 MonoBehaviour:
   m_ObjectHideFlags: 1

@@ -8,6 +8,7 @@ public class GenreRecreationScript : MonoBehaviour {
 	static int moduleIdCounter = 1;
 	int moduleId;
 	public KMAudio Audio;
+	public AudioSource audioSource;
 	public KMSelectable[] SettingButtons;
 	public KMSelectable MasterSwitch;
 	public KMSelectable[] SwitchButtons;
@@ -97,10 +98,7 @@ public class GenreRecreationScript : MonoBehaviour {
 				}
 			}
 			//Remove buttons from the module's KMSelectable children so that they're not interactable while on the main page
-			foreach(List<Button> row in ButtonGrids[ChildrenIndex])
-			{
-				ModuleSelectable.Children = ModuleSelectable.Children.Where(x => !x.name.Contains("SequencerButton")).ToArray();
-			}
+			ModuleSelectable.Children = ModuleSelectable.Children.Where(x => !x.name.Contains("SequencerButton")).ToArray();
 			ModuleSelectable.UpdateChildrenProperly();
 			for(int i = 0; i < 4; i++)
 			{
@@ -122,9 +120,9 @@ public class GenreRecreationScript : MonoBehaviour {
 				for(int i = 0; i < 4; i++)
 				{
 					SwitchButtons[i].transform.Find("SwitchIcon").gameObject.GetComponent<Renderer>().sharedMaterial = SwitchButtonStates[i] ? IconMats[1] : IconMats[0];
+					Cursors[i].SetActive(true);
 				}
 				MasterSwitch.transform.Find("SwitchIcon").gameObject.GetComponent<Renderer>().material = IconMats[1];
-				CursorHolder.SetActive(true);
 				playCoroutine = StartCoroutine(PlayRoutine());
 			}
 			else
@@ -133,25 +131,34 @@ public class GenreRecreationScript : MonoBehaviour {
 				for(int i = 0; i < 4; i++)
 				{
 					SwitchButtons[i].transform.Find("SwitchIcon").gameObject.GetComponent<Renderer>().sharedMaterial = IconMats[0];
+					Cursors[i].SetActive(false);
 				}
 				MasterSwitch.transform.Find("SwitchIcon").gameObject.GetComponent<Renderer>().material = IconMats[0];
-				CursorHolder.SetActive(false);
 				StopCoroutine(playCoroutine);
 				playCoroutine = null;
 			}
 			return false;
 		};
-		selectedSounds = new AudioClip[][]{LeadSounds, ChordsSounds, BassSounds, DrumsSounds};
+		selectedSounds = new AudioClip[][]{LeadPianoSounds, ChordsPianoSounds, BassPianoSounds, AcouDrumsSounds};
 	}
 	KMSelectable ModuleSelectable;
 	public GameObject SequencerButton;
 	public GameObject[] ButtonHolders;
 	public Material[] ButtonMats;
 	public Material[] IconMats;
-	public AudioClip[] LeadSounds;
-	public AudioClip[] ChordsSounds;
-	public AudioClip[] BassSounds;
-	public AudioClip[] DrumsSounds;
+	public AudioClip[] TrumpetSounds;
+	public AudioClip[] VocalistSounds;
+	public AudioClip[] CleanGuitSounds;
+	public AudioClip[] LeadPianoSounds;
+	public AudioClip[] ClarinetSounds;
+	public AudioClip[] OrganSounds;
+	public AudioClip[] DistGuitSounds;
+	public AudioClip[] ChordsPianoSounds;
+	public AudioClip[] BassGuitSounds;
+	public AudioClip[] UprightSounds;
+	public AudioClip[] BassPianoSounds;
+	public AudioClip[]AcouDrumsSounds;
+	public AudioClip[] ElecDrumsSounds;
 	AudioClip[][] selectedSounds;
 	Coroutine playCoroutine;
 	public class Button {
@@ -178,7 +185,8 @@ public class GenreRecreationScript : MonoBehaviour {
 			ButtonGrids[i] = new List<List<Button>>();
 			ButtonHolders[i].transform.localPosition = new Vector3(0.0744f, -0.01f, 0.0348f - (i * 0.0281f));
 			ButtonHolders[i].transform.localScale = GridMainPageScale;
-			Cursors[i] = Instantiate(Cursor, CursorHolder.transform);
+			Cursors[i] = Instantiate(Cursor, ButtonHolders[i].transform);
+			Cursors[i].SetActive(false);
 		}
 		CursorHolder.transform.localPosition = new Vector3(0.0744f, -0.01f, 0.035f);
 		CursorHolder.transform.localScale = new Vector3(GridMainPageScale.x, GridMainPageScale.y, 0.11f);
@@ -294,6 +302,7 @@ public class GenreRecreationScript : MonoBehaviour {
 				else if(buttonSpacing[place] == 'b')
 				{
 					GameObject currentButton = Instantiate(SequencerButton, ButtonHolders[parent].transform);
+					currentButton.GetComponent<KMSelectable>().Parent = ModuleSelectable;
 					//Give the button objects in ButtonList the new gameObjects
 					//Done this way so that changing the time signature doesn't delete any inputted music because the "state" field in each button object stores it
 					if(buttonListPlace < ButtonList.Count)
@@ -348,18 +357,20 @@ public class GenreRecreationScript : MonoBehaviour {
 		{
 			//How many characters along the buttonSpacing string the cursor is
 			int currentIndex = 0;
+			List<AudioClip> soundsToPlay = new List<AudioClip>();
 			for(int i = 0; i < 4; i++)
 			{
-				Cursors[i].transform.localPosition = new Vector3(1 - (2 / Hsteps), 0.0218f, 0.1f + (i * 0.257f));
-				Cursors[i].transform.localScale = new Vector3(0.4f / Hsteps, 1f, 0.026f);
+				Cursors[i].transform.localPosition = new Vector3(1 - (2 / Hsteps), 0.0218f, 0.5f);
+				Cursors[i].transform.localScale = new Vector3(0.4f / Hsteps, 1f, 0.1f);
 				foreach(List<Button> row in ButtonGrids[i])
 				{
 					if(row[currentIndex].state && SwitchButtonStates[i])
 					{
-						Audio.PlaySoundAtTransform(row[currentIndex].sound.name, ModuleSelectable.transform);
+						soundsToPlay.Add(row[currentIndex].sound);
 					}
 				}
 			}
+			StartCoroutine(StackPlayAndDestroy(soundsToPlay));
 			yield return new WaitForSeconds(
 				int.Parse(SettingTexts[2].text) == 2 ? 60f / (8 * (float)int.Parse(SettingTexts[0].text)) :
 				int.Parse(SettingTexts[2].text) == 4 ? 60f / (4 * (float)int.Parse(SettingTexts[0].text)) :
@@ -372,18 +383,20 @@ public class GenreRecreationScript : MonoBehaviour {
 				if(buttonSpacing[currentIndex] == 'b')
 				{
 					string pastChars = buttonSpacing.Substring(0, currentIndex);
+					soundsToPlay = new List<AudioClip>();
 					for(int i = 0; i < 4; i++)
 					{
-						Cursors[i].transform.localPosition = new Vector3(1 - (((4 * pastChars.Count(c => c == 'b')) + pastChars.Count(c => c == ' ') + 2) / Hsteps), 0.0218f, 0.1f + (i * 0.257f));
-						Cursors[i].transform.localScale = new Vector3(0.4f / Hsteps, 1f, 0.026f);
+						Cursors[i].transform.localPosition = new Vector3(1 - (((4 * pastChars.Count(c => c == 'b')) + pastChars.Count(c => c == ' ') + 2) / Hsteps), 0.0218f, 0.5f);
+						Cursors[i].transform.localScale = new Vector3(0.4f / Hsteps, 1f, 0.1f);
 						foreach(List<Button> row in ButtonGrids[i])
 						{
 							if(row[currentIndex - pastChars.Count(c => c == ' ')].state && SwitchButtonStates[i])
 							{
-								Audio.PlaySoundAtTransform(row[currentIndex - pastChars.Count(c => c == ' ')].sound.name, ModuleSelectable.transform);
+								soundsToPlay.Add(row[currentIndex - pastChars.Count(c => c == ' ')].sound);
 							}
 						}
 					}
+					StartCoroutine(StackPlayAndDestroy(soundsToPlay));
 					yield return new WaitForSeconds(
 						int.Parse(SettingTexts[2].text) == 2 ? 60f / (8 * (float)int.Parse(SettingTexts[0].text)) :
 						int.Parse(SettingTexts[2].text) == 4 ? 60f / (4 * (float)int.Parse(SettingTexts[0].text)) :
@@ -393,5 +406,59 @@ public class GenreRecreationScript : MonoBehaviour {
 				}
 			}
 		}
+	}
+	IEnumerator StackPlayAndDestroy(List<AudioClip> clips)
+	{
+		AudioClip clip = StackClips(clips);
+		if(clip != null)
+		{
+			audioSource.PlayOneShot(clip);
+			yield return new WaitForSeconds(clip.length + 0.1f);
+			Destroy(clip);
+		}
+	}
+	AudioClip StackClips(List<AudioClip> clips)
+	{
+		//An AudioClip can be converted neatly into an array of floats.
+		//This method takes each AudioClip, turns it into a float array, then adds them all into a combined float array.
+		//It then clamps the floats in the combined array to between -1 and 1 to prevent clipping before converting the combined array back into an AudioClip.
+		if(clips.Count == 0)
+		{
+			return null;
+		}
+		int channels = 2;
+		int longestClipLength = 0;
+		//Find the number of samples in the longest clip so we know how long to make the combined array
+		foreach (AudioClip clip in clips)
+		{
+			if(clip.samples > longestClipLength)
+			{
+				longestClipLength = clip.samples;
+			}
+		}
+		//This is the float array in which we will add together each sample
+		//It's longestClipLength * channels because the samples from each channel are interlaced
+		float[] combinedData = new float[longestClipLength * channels];
+		//Add each sample from each clip to the combined array
+		foreach(AudioClip clip in clips)
+		{
+			//Initialise a new float array ready to receive the floats from the current AudioClip
+			float[] clipData = new float[clip.samples * clip.channels];
+			//Put the floats from the current AudioClip inside
+			clip.GetData(clipData, 0);
+			//Add each element from clipData to combinedData until we run out of clipData
+			for(int i = 0; i < clipData.Length; i++)
+			{
+				combinedData[i] += clipData[i];
+			}
+		}
+		//Clamp the floats between -1 and 1 to prevent clipping
+		for(int i = 0; i < combinedData.Length; i++)
+		{
+			combinedData[i] = Mathf.Clamp(combinedData[i], -1f, 1f);
+		}
+		AudioClip finalClip = AudioClip.Create("CombinedAudio", longestClipLength, channels, 48000, false);
+		finalClip.SetData(combinedData, 0);
+		return finalClip;
 	}
 }

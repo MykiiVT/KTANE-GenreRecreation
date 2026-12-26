@@ -1,0 +1,367 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="initial-scale=1">
+    <title>Genre Recreation — Keep Talking and Nobody Explodes Module</title>
+    <link rel="stylesheet" type="text/css" href="css/font.css">
+    <link rel="stylesheet" type="text/css" href="css/normalize.css">
+    <link rel="stylesheet" type="text/css" href="css/main.css">
+    <script src="js/ktane-utils.js"></script>
+    <script>
+        GenreDivination = {
+            AnswerEdgework: [
+                "Batteries",
+                "Indicators",
+                "Ports",
+                "First SN Digit",
+                "Last SN Digit"
+            ]
+        }
+    </script>
+    <style>
+        table {
+            margin: 1em auto;
+            border: none;
+        }
+
+        b.emphasis {
+            text-decoration: underline;
+            font-weight: normal;
+        }
+        b.appendix-name { text-decoration: underline; }
+
+        .R { color: crimson; }
+        .B { color: #2945ff; }
+        .G { color: green; }
+        .Y { color: darkgoldenrod; }
+        .E { color: #555; }
+        .dark .R { color: tomato; }
+        .dark .B { color: #7c8ae9; }
+        .dark .G { color: #8cc66e; }
+        .dark .Y { color: goldenrod; }
+        .dark .E { color: #BBB; }
+
+        .dark a, a {
+        display: inline-block;
+        margin-right: .5em;
+        text-decoration: none;
+        color: white;
+        font-size: 80%;
+        transition: color .1s;
+
+        background: #008;
+        border-radius: 50%;
+        width: 1.5em;
+        height: 1.5em;
+        text-align: center;
+        padding-left: .1em;
+        box-sizing: border-box;
+        font-family: monospace;
+        }
+
+        a:hover:not(.failed):not(.playing) { color: #ff8; }
+        a.playing { color: #8f8; }
+        a.failed {
+            cursor: not-allowed;
+            color: red;
+        }
+
+        :has(+ .inline-secondary) { margin-bottom: 0; }
+
+        .inline-secondary {
+            font-style: italic;
+            font-size: 75%;
+            margin-top: 0;
+        }
+
+        .page-footer::before { content: 'Page '; }
+        .page-footer::after { content: ' of 4'; }
+    </style>
+</head>
+<body>
+    <div class="section">
+        <div class="page page-bg-06">
+            <div class="page-header">
+                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                <span class="page-header-section-title">Genre Recreation</span>
+            </div>
+            <div class="page-content">
+                <img src="img/Component/Genre Recreation.svg" class="diagram">
+                <h2>On the Subject of Genre Recreation</h2>
+                <p class="flavour-text">Don’t worry, the assignment of those words to their meanings is completely arbitrary.</p>
+
+                <p>The module is a music sequencer with 4 tracks: <b>Drums</b>, <b>Bass</b>, <b>Chords</b> and <b>Lead</b>.<br>
+                To input notes into a track, select it, which will zoom into its sequencer grid. On this page, selecting a button will toggle it bright or dark. To return to the main page, select the “<b>&lt;</b>” button.<br>
+                To hear the entered music, select the large “<b>⏻</b>” button, which will cause the entered music to play on loop.<br>
+                The smaller “<b>⏻</b>” buttons may be used to toggle mute on individual tracks.</p>
+                <p>The three numbers on the top left of the module are the tempo, in BPM, and time signature. Use the arrow buttons to increase/decrease the values.</p>
+                <p>To defuse the module, use the sequencer to create a bar of music of the displayed genre.</p>
+                <p>The displayed genre name consists of 3 parts: Prefix, Adjective, and Style. Use the genre name and <b class="appendix-name">Appendix BEATS</b> to work out which “VST Bank” to use for each track as follows:<br>
+                For the <b>Bass</b>, <b>Chords</b> and <b>Lead</b>, simply take the VST Bank in the far left column whose span includes the Prefix, Adjective and Style respectively.<br>
+                For the <b>Drums</b>, take the smaller number at the start of each row in which a part of of the genre name can be found. If more than one part of the name appears in the same row, simply take that row's number again.<br>
+                Once the three numbers have been found, find their sum in the table below to determine which VST Bank to use.</p>
+                <table>
+                    <tr>
+                        <td>3, 8 or 13</td>
+                        <th class="R">VST BANK 1</th>
+                    </tr>
+                    <tr>
+                        <td>4, 10, 14 or 15</td>
+                        <th class="G">VST BANK 2</th>
+                    </tr>
+                    <tr>
+                        <td>5 or 9</td>
+                        <th class="B">VST BANK 3</th>
+                    </tr>
+                    <tr>
+                        <td>6 or 7</td>
+                        <th class="Y">VST BANK 4</th>
+                    </tr>
+                    <tr>
+                        <td>11 or 12</td>
+                        <th class="E">VST BANK 5</th>
+                    </tr>
+                </table>
+                <p>Each VST Bank has an associated musical “type”. For each track, look up its VST bank in the following section and enter music into it that follows the rules for the relevant track.
+                The module will solve when the sequencer finishes a loop with all four tracks unmuted and containing valid music.</p>
+                <p class="comment">Note: This module will never strike.</p>
+            </div>
+            <div class="page-footer relative-footer">1</div>
+        </div>
+
+        <div class="page page-bg-05">
+            <div class="page-header">
+                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                <span class="page-header-section-title">Genre Recreation</span>
+            </div>
+            <div class="page-content">
+               <h3>VST Bank 1: Jazz</h3>
+               <ul>
+                <li>The <b>Lead</b> instrument is a horn, meaning it can play only one note at a time, and at least 5 different notes must appear in this track.</li>
+                <li>The <b>Chords</b> track must have at most one instance of a note or chord at the start of a group<sup>[1]</sup>, and at least 2 instances of at least 3 notes stacked together. No major or minor triads<sup>[2]</sup> are allowed in this track.</li>
+                <li>Columns in the <b>Bass</b> track with a note/s in them must be evenly spaced. This does not apply to the spacing between the last and first note when the bar loops around. At least 3 columns should contain at least one note.</li>
+                <li> If the <b>Drums</b> use this bank, the top number of the time signature must be an odd number greater than 3. The ride cymbal must, and must only, appear at the start of every group<sup>[1]</sup>.</li>
+               </ul>
+               <h3>VST Bank 2: Pop</h3>
+               <ul>
+                <li>The <b>Lead</b> instrument is a vocal duet. The vocalists cannot sing too rapidly, so columns containing notes must have at least one empty column between them, and all columns must contain either 2 notes or no notes.
+                Columns containing notes must have no more than 5 columns between them.</li>
+                <li>Any number of columns in the <b>Chords</b> track may contain notes, but the there must be exactly 2 unique column configurations(discluding empty columns), both of which must be either a major or minor triad<sup>[2]</sup>.</li>
+                <li></li>
+                <li></li>
+               </ul>
+               <h3>VST Bank 3: Rock</h3>
+               <ul>
+                <li></li>
+                <li></li>
+                <li></li>
+                <li></li>
+               </ul>
+               <h3>VST Bank 4: Reggae</h3>
+               <ul>
+                <li></li>
+                <li></li>
+                <li></li>
+                <li></li>
+               </ul>
+               <h3>VST Bank 5: Metal</h3>
+               <ul>
+                <li></li>
+                <li></li>
+                <li></li>
+                <li></li>
+               </ul>
+               <p class="comment"><sup>[1]</sup>A “group” refers to a set of buttons that are bunched together. Groups are separated by larger gaps.</p>
+               <h3><sup>[2]</sup>Major/Minor triad definitions</h3>
+            </div>
+            <div class="page-footer relative-footer">2</div>
+        </div>
+
+        <div class="page page-bg-03">
+            <div class="page-header">
+                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                <span class="page-header-section-title">Genre Recreation</span>
+            </div>
+            <div class="page-content">
+            </div>
+            <div class="page-footer relative-footer">3</div>
+        </div>
+
+        <div class="page page-bg-04">
+            <div class="page-header">
+                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                <span class="page-header-section-title">Genre Recreation</span>
+            </div>
+            <div class="page-content">
+                <h3>Appendix BEATS:</h3>
+                <table class="genre-table">
+                    <tr>
+                        <th class="corner" colspan="2"></th>
+                        <th>PREFIX<br>(Bass)</th>
+                        <th>ADJECTIVE<br>(Chords)</th>
+                        <th>STYLE<br>(Lead)</th>
+                    </tr>
+                    <tr>
+                        <th rowspan="5" class="R">VST BANK 1</th>
+                        <th>1</th>
+                        <td>Cyber</td>
+                        <td>Electro</td>
+                        <td>Bass</td>
+                    </tr>
+                    <tr>
+                        <th>2</th>
+                        <td>Hyper-</td>
+                        <td>Rush</td>
+                        <td>Trance</td>
+                    </tr>
+                    <tr>
+                        <th>3</th>
+                        <td>Hard</td>
+                        <td>Colour</td>
+                        <td>House</td>
+                    </tr>
+                    <tr>
+                        <th>4</th>
+                        <td>Deep</td>
+                        <td>Pop</td>
+                        <td>Dance</td>
+                    </tr>
+                    <tr>
+                        <th>5</th>
+                        <td>Bit-</td>
+                        <td>Funk</td>
+                        <td>Fusion</td>
+                    </tr>
+                    <tr>
+                        <th rowspan="5" class="G">VST BANK 2</th>
+                        <th>1</th>
+                        <td>Hi-</td>
+                        <td>Sonic</td>
+                        <td>Symptom</td>
+                    </tr>
+                    <tr>
+                        <th>2</th>
+                        <td>Drum</td>
+                        <td>Show</td>
+                        <td>Spin</td>
+                    </tr>
+                    <tr>
+                        <th>3</th>
+                        <td>Flash</td>
+                        <td>Synk</td>
+                        <td>&amp; Crash</td>
+                    </tr>
+                    <tr>
+                        <th>4</th>
+                        <td>Auto</td>
+                        <td>Delta</td>
+                        <td>Pulse</td>
+                    </tr>
+                    <tr>
+                        <th>5</th>
+                        <td>Über</td>
+                        <td>Simon</td>
+                        <td>Cipher</td>
+                    </tr>
+                    <tr>
+                        <th rowspan="5" class="B">VST BANK 3</th>
+                        <th>1</th>
+                        <td>Neo</td>
+                        <td>Cortex</td>
+                        <td>Stack</td>
+                    </tr>
+                    <tr>
+                        <th>2</th>
+                        <td>Off-</td>
+                        <td>30k</td>
+                        <td>Dash</td>
+                    </tr>
+                    <tr>
+                        <th>3</th>
+                        <td>Drop</td>
+                        <td>Heart</td>
+                        <td>Whiplash</td>
+                    </tr>
+                    <tr>
+                        <th>4</th>
+                        <td>Lo-</td>
+                        <td>Liquid</td>
+                        <td>Murder</td>
+                    </tr>
+                    <tr>
+                        <th>5</th>
+                        <td>99-</td>
+                        <td>Progressive</td>
+                        <td>Craftstep</td>
+                    </tr>
+                    <tr>
+                        <th rowspan="5" class="Y">VST BANK 4</th>
+                        <th>1</th>
+                        <td>Speed</td>
+                        <td>Duster</td>
+                        <td>Trap</td>
+                    </tr>
+                    <tr>
+                        <th>2</th>
+                        <td>Break</td>
+                        <td>Wave</td>
+                        <td>Pride</td>
+                    </tr>
+                    <tr>
+                        <th>3</th>
+                        <td>Jump</td>
+                        <td>Sound</td>
+                        <td>Beats</td>
+                    </tr>
+                    <tr>
+                        <th>4</th>
+                        <td>Acid</td>
+                        <td>Soul</td>
+                        <td>Swing</td>
+                    </tr>
+                    <tr>
+                        <th>5</th>
+                        <td>Retro</td>
+                        <td>Concrete</td>
+                        <td>Pop</td>
+                    </tr>
+                    <tr>
+                        <th rowspan="5" class="E">VST BANK 5</th>
+                        <th>1</th>
+                        <td>Sun-</td>
+                        <td>Room</td>
+                        <td>Key</td>
+                    </tr>
+                    <tr>
+                        <th>2</th>
+                        <td>Ink-</td>
+                        <td>Urban</td>
+                        <td>Slab</td>
+                    </tr>
+                    <tr>
+                        <th>3</th>
+                        <td>Micro</td>
+                        <td>Indie</td>
+                        <td>Burst</td>
+                    </tr>
+                    <tr>
+                        <th>4</th>
+                        <td>Out</td>
+                        <td>Tune</td>
+                        <td>Synchro</td>
+                    </tr>
+                    <tr>
+                        <th>5</th>
+                        <td>Mix-</td>
+                        <td>Blast</td>
+                        <td>Shot</td>
+                    </tr>
+                </table>
+            </div>
+            <div class="page-footer relative-footer">4</div>
+        </div>
+        
+    </div>
+</body>
+</html>
