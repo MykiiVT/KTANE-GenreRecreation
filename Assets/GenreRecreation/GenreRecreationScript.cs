@@ -8,6 +8,7 @@ public class GenreRecreationScript : MonoBehaviour {
 	static int moduleIdCounter = 1;
 	int moduleId;
 	public KMAudio Audio;
+	public KMBombModule Module;
 	public AudioSource audioSource;
 	public KMSelectable[] SettingButtons;
 	public KMSelectable MasterSwitch;
@@ -26,6 +27,115 @@ public class GenreRecreationScript : MonoBehaviour {
 	Vector3 GridSequencerPageScale = new Vector3(0.1556f, 1f, 0.116f);
 	Vector3 GridSequencerPagePostition = new Vector3(0.078f, -0.01f, 0.0377f);
 	bool[] SwitchButtonStates = new bool[]{true, true, true, true};
+	//[Genre name part][VST Bank][Small number]
+    // 1    Cyber  Electro     Bass
+    // 2    Hyper- Rush        Trance
+    // 3    Hard   Colour      House
+    // 4    Deep   Pop         Dance
+    // 5    Bit-   Funk        Fusion
+
+    // 1    Hi-    Sonic       Symptom
+    // 2    Drum   Show        Spin
+    // 3    Flash  Synk        & Crash
+    // 4    Auto   Delta       Pulse
+    // 5    Über   Simon       Cipher
+
+    // 1    Neo    Cortex      Stack
+    // 2    Off-   30k         Dash 
+    // 3    Drop   Heart       Whiplash
+    // 4    Lo-    Liquid      Murder
+    // 5    99-    Progressive Craftstep
+
+    // 1    Speed  Duster      Trap
+    // 2    Break  Wave        Pride
+    // 3    Jump   Sound       Beats
+    // 4    Acid   Soul        Swing
+    // 5    Retro  Concrete    Pop
+	
+    // 1    Sun-   Room        Key
+    // 2    Ink-   Urban       Slab
+    // 3    Micro  Indie       Burst
+    // 4    Out    Tune        Synchro
+    // 5    Mix-   Blast       Shot
+
+	string[][][] AppendixBEATS = new string[][][]{
+		//Prefix
+		new string[][]{
+			//Unused 0th index
+			new string[]{},
+			//Bank 1
+			new string[]{
+				"Unused0thIndex", "Cyber ", "Hyper-", "Hard ", "Deep ", "Bit-"
+			},
+			//Bank 2
+			new string[]{
+				"Unused0thIndex", "Hi-", "Drum ", "Flash ", "Auto ", "Über "
+			},
+			//Bank 3
+			new string[]{
+				"Unused0thIndex", "Neo ", "Off-", "Drop ", "Lo-", "99-"
+ 				
+			},
+			//Bank 4
+			new string[]{
+				"Unused0thIndex", "Speed ", "Break ", "Jump ", "Acid ", "Retro "
+			},
+			//Bank 5
+			new string[]{
+				"Unused0thIndex", "Sun-", "Ink-", "Micro ", "Out ", "Mix-"
+			},
+		},
+		//Adjectives
+		new string[][]{
+			//Unused 0th index
+			new string[]{},
+			//Bank 1
+			new string[]{
+				"Unused0thIndex", "Electro ", "Rush ", "Colour ", "Pop ", "Funk "
+			},
+			//Bank 2
+			new string[]{
+				"Unused0thIndex", "Sonic ", "Show ", "Synk ", "Delta ", "Simon "
+			},
+			//Bank 3
+			new string[]{
+				"Unused0thIndex", "Cortex ", "30k ", "Heart ", "Liquid ", "Progressive "
+			},
+			//Bank 4
+			new string[]{
+				"Unused0thIndex", "Duster ", "Wave ", "Sound ", "Soul ", "Concrete "
+			},
+			//Bank 5
+			new string[]{
+				"Unused0thIndex", "Room ", "Urban ", "Indie ", "Tune ", "Blast "
+			},
+		},
+		//Style
+		new string[][]{
+			//Unused 0th index
+			new string[]{},
+			//Bank 1
+			new string[]{
+				"Unused0thIndex", "Bass", "Trance", "House", "Dance", "Fusion"
+			},
+			//Bank 2
+			new string[]{
+				"Unused0thIndex", "Symptom", "Spin", "& Crash", "Pulse", "Cipher"
+			},
+			//Bank 3
+			new string[]{
+				"Unused0thIndex", "Stack", "Dash", "Whiplash", "Murder", "Craftstep"
+			},
+			//Bank 4
+			new string[]{
+				"Unused0thIndex", "Trap", "Pride", "Beats", "Swing", "Pop"
+			},
+			//Bank 5
+			new string[]{
+				"Unused0thIndex", "Key", "Slab", "Burst", "Synchro", "Shot"
+			},
+		}
+	};
 	void Awake(){
 		moduleId = moduleIdCounter++;
 		SettingButtons[0].OnInteract += delegate(){SettingTexts[0].text = (int.Parse(SettingTexts[0].text) > 5 ? int.Parse(SettingTexts[0].text) - 5 : 5).ToString(); return false;};
@@ -172,12 +282,13 @@ public class GenreRecreationScript : MonoBehaviour {
 			set
 			{
 				_state = value;
-				Debug.Log(gameObject.name);
+				//Debug.Log(gameObject.name);
 				gameObject.GetComponent<Renderer>().material = SharedMats[value ? 1 : 0];
 			}
 		}
 	}
 	GameObject[] Cursors = new GameObject[4];
+	int[] CorrectBanks = new int[4];
 	void Start () {
 		ModuleSelectable = GetComponent<KMSelectable>();
 		for(int i = 0; i < 4; i++)
@@ -191,6 +302,23 @@ public class GenreRecreationScript : MonoBehaviour {
 		CursorHolder.transform.localPosition = new Vector3(0.0744f, -0.01f, 0.035f);
 		CursorHolder.transform.localScale = new Vector3(GridMainPageScale.x, GridMainPageScale.y, 0.11f);
 		GenerateButtonGrids();
+		int sum = 0;
+		GenreText.text = "";
+		for(int i = 0; i < 3; i++)
+		{
+			//The correct bank for the first 3 tracks is just the bank number, so pick a bank and assign its number to the relevant index of CorrectBanks
+			CorrectBanks[i] = UnityEngine.Random.Range(1, 6);
+			int subNumber = UnityEngine.Random.Range(1, 6);
+			GenreText.text += AppendixBEATS[i][CorrectBanks[i]][subNumber];
+			//Because the sum of the subnumbers is used to determine the drum bank
+			sum += subNumber;
+		}
+		CorrectBanks[3] = sum == 3 || sum == 8 || sum == 13 ? 1 :
+						sum == 4 || sum == 10 || sum == 14 || sum == 15 ? 2 :
+						sum == 5 || sum == 9 ? 3 :
+						sum == 6 || sum == 7 ? 4 : 5;
+		Log($"The genre name is {GenreText.text}.");
+		Log($"The correct banks are {String.Join(", ", CorrectBanks.Select(x => x.ToString()).ToArray())}.");
 	}
 	string buttonSpacing;
 	float Hsteps;
@@ -262,7 +390,7 @@ public class GenreRecreationScript : MonoBehaviour {
 
 		//Work out how many horizontal "steps" are needed for the button grid; a button takes up 4 steps, a space takes 1
 		Hsteps = (4 * buttonSpacing.Count(c => c == 'b'))+(buttonSpacing.Count(c => c == ' '));
-		Debug.Log($"There are {Hsteps} horizontal steps.");
+		//Debug.Log($"There are {Hsteps} horizontal steps.");
 		foreach(List<Button> list in ButtonGrids[parent])
 		{
 			foreach(Button button in list)
@@ -296,7 +424,7 @@ public class GenreRecreationScript : MonoBehaviour {
 			{
 				if(buttonSpacing[place] != 'b' && buttonSpacing[place] != ' ')
 				{
-					Debug.Log($"buttonSpacing string contains unexpected character {buttonSpacing[i]}. Aborting button grid generation.");
+					//Debug.Log($"buttonSpacing string contains unexpected character {buttonSpacing[i]}. Aborting button grid generation.");
 					return;
 				}
 				else if(buttonSpacing[place] == 'b')
@@ -325,7 +453,7 @@ public class GenreRecreationScript : MonoBehaviour {
 							Audio.PlaySoundAtTransform(ButtonObj.sound.name, ModuleSelectable.transform);
 						}
 						ButtonObj.state = !ButtonObj.state;
-						Debug.Log($"The button states are {String.Join(", ", ButtonList.Where((a, b) => b < buttonSpacing.Count(c => c == 'b')).Select(x => x.state.ToString()).ToArray())}");
+						//Debug.Log($"The button states are {String.Join(", ", ButtonList.Where((a, b) => b < buttonSpacing.Count(c => c == 'b')).Select(x => x.state.ToString()).ToArray())}");
 						return false;
 					};
 					currentButton.GetComponent<Renderer>().material = ButtonMats[ButtonObj.state ? 1 : 0];
@@ -342,7 +470,7 @@ public class GenreRecreationScript : MonoBehaviour {
 			}
 		}
 		
-		Debug.Log($"There are {ButtonGrids[parent].Count} rows.");
+		//Debug.Log($"There are {ButtonGrids[parent].Count} rows.");
 	}
 	void GenerateButtonGrids()
 	{
@@ -405,6 +533,8 @@ public class GenreRecreationScript : MonoBehaviour {
 						);
 				}
 			}
+			CorrectBanks[1] = 3;
+			check();
 		}
 	}
 	IEnumerator StackPlayAndDestroy(List<AudioClip> clips)
@@ -460,5 +590,346 @@ public class GenreRecreationScript : MonoBehaviour {
 		AudioClip finalClip = AudioClip.Create("CombinedAudio", longestClipLength, channels, 48000, false);
 		finalClip.SetData(combinedData, 0);
 		return finalClip;
+	}
+	bool check()
+	{
+		bool[] tracksCorrect = new bool[4];
+		bool trackCorrect;
+		//Check Lead track
+		trackCorrect = true;
+		switch(CorrectBanks[0])
+		{
+			case 1:
+				//The Lead instrument is a horn, meaning it can play only one note at a time, and at least 5 different notes must appear in this track.
+				trackCorrect = CountNotesPerColumn(ButtonGrids[0]).All(x => x == 0 || x == 1) && CountOccupiedRows(ButtonGrids[0]) >= 5;
+				break;
+			case 2:
+				//The Lead instrument is a vocal duet. The vocalists cannot sing too rapidly, so occupied columns must have at least one empty column between them,
+				//and all columns must contain either 2 notes or no notes. Occupied columns must have no more than 5 columns between them, including when the bar loops around.
+				List<int> gapLengths = CountGapLengthsBWOccupiedColumns(ButtonGrids[0], true);
+				trackCorrect = gapLengths.All(x => x >= 1 && x <= 5) && gapLengths.Count > 0 && CountNotesPerColumn(ButtonGrids[0]).All(x => x == 0 || x == 2);
+				break;
+			case 3:
+				//The Lead instrument is an electric guitar. It may only play notes from the C blues scale, and it may only play a maximum of one note at a time. At least 30% of columns in this track must be occupied.
+				int[] notesPerRow = CountNotesPerRow(ButtonGrids[0]);
+				int[] notesPerColumn = CountNotesPerColumn(ButtonGrids[0]);
+				for(int i = 0; i < notesPerRow.Length; i++)
+				{
+					if(!new int[]{0, 3, 5, 8, 10, 11, 12, 15, 17}.Contains(i) && notesPerRow[i] != 0)
+					{
+						trackCorrect = false;
+					}
+				}
+				trackCorrect = notesPerColumn.All(x => x == 0 || x == 1) && Mathf.RoundToInt(100 * (float)CountOccupiedColumns(ButtonGrids[0]) / (float)NumberOfColumns()) >= 30 ? trackCorrect : false;
+				//Debug.Log((float)CountOccupiedColumns(ButtonGrids[0]) / (float)NumberOfColumns());
+				break;
+			case 4:
+				//At most, 50% of the columns in the Lead track may be occupied. Where possible, at least 3 columns must be occupied. Where 3 columns exceeds 50%, as many columns as possible should be occupied without exceeding 50%.
+				int cols = NumberOfColumns();
+				int occupiedColumns = CountOccupiedColumns(ButtonGrids[0]);
+				if(cols < 6 && (occupiedColumns != Mathf.FloorToInt(cols / 2)))
+				{
+					trackCorrect = false;
+				}
+				else if(cols >= 6 && (Mathf.RoundToInt(100 * (float)occupiedColumns / (float)NumberOfColumns()) > 50 || occupiedColumns < 3))
+				{
+					trackCorrect = false;
+				}
+				break;
+			case 5:
+				//Columns in the Lead track must alternate between occupied and empty, beginning with whichever.
+				notesPerColumn = CountNotesPerColumn(ButtonGrids[0]);
+				bool? workingBool = null;
+				foreach(int n in notesPerColumn)
+				{
+					if(workingBool == (n == 0))
+					{
+						trackCorrect = false;
+					}
+					workingBool = n == 0;
+				}
+				break;
+		}
+		tracksCorrect[0] = trackCorrect;
+
+		//Check Chords track
+		trackCorrect = true;
+		switch(CorrectBanks[1])
+		{
+			case 1:
+				//The Chords track must have at most one instance of a note or chord at the start of a group, and at least 2 instances of at least 3 notes stacked together. No major or minor triads are allowed in this track.
+				int workingInt = 0;
+				int[] notesPerColumn = CountNotesPerColumn(ButtonGrids[1]);
+				foreach(int i in GetColumnsAtTheStartOfGroups())
+				{
+					if(notesPerColumn[i] != 0)
+					{
+						workingInt += 1;
+					}
+				}
+				if(workingInt > 1)
+				{
+					trackCorrect = false;
+					break;
+				}
+				int atLeast3NotesStackedCount = 0;
+				foreach(int i in OccupiedColumnIndices(ButtonGrids[1]))
+				{
+					if(notesPerColumn[i] >= 3)
+					{
+						atLeast3NotesStackedCount++;
+					}
+					if(IsMajorOrMinorChord(GetNotesFromColumnOfGrid(ButtonGrids[1], i)))
+					{
+						trackCorrect = false;
+						break;
+					}
+				}
+				if(atLeast3NotesStackedCount < 2)
+				{
+					trackCorrect = false;
+				}
+				break;
+			case 2:
+				//Any number of columns in the Chords track may be occupied, as long as there are exactly 2 unique column configurations(discluding empty columns), both of which must be either a major or minor triad.
+				List<int[]> seenConfigs = new List<int[]>();
+				foreach(int i in OccupiedColumnIndices(ButtonGrids[1]))
+				{
+					if(!seenConfigs.Any(c => c.SequenceEqual(GetNotesFromColumnOfGrid(ButtonGrids[1], i))))
+					{
+						seenConfigs.Add(GetNotesFromColumnOfGrid(ButtonGrids[1], i));
+					}
+				}
+				if(seenConfigs.Count != 2)
+				{
+					trackCorrect = false;
+					break;
+				}
+				foreach(int[] chord in seenConfigs)
+				{
+					if(!IsMajorOrMinorChord(chord))
+					{
+						trackCorrect = false;
+					}
+				}
+				break;
+			case 3:
+				//The Chords instrument is a distorted electric guitar. For this track, every column at the start of a group, as well as exactly one other column per group, must be occupied.
+				int[] columnsAtGroupStarts = GetColumnsAtTheStartOfGroups();
+				int[] occupiedColumnIndices = OccupiedColumnIndices(ButtonGrids[1]);
+				if(occupiedColumnIndices.Length != (columnsAtGroupStarts.Length * 2))
+				{
+					trackCorrect = false;
+					break;
+				}
+				for(int i = 0; i < columnsAtGroupStarts.Length; i++)
+				{
+					if(occupiedColumnIndices[i * 2] != columnsAtGroupStarts[i])
+					{
+						trackCorrect = false;
+					}
+				}
+				break;
+			case 4:
+				//The Chords instrument is an electric organ, and it must only play major or minor triads. There should be at least one occupied column per group, but all columns at the start of a group in this track should be empty.
+				break;
+			case 5:
+				//The Chords instrument is a distorted electric guitar. It must only play power chords, and at least 20% of columns must be occupied.
+				break;
+		}
+		tracksCorrect[1] = trackCorrect;
+		Debug.Log(trackCorrect);
+
+		return tracksCorrect[0] && tracksCorrect[1] && tracksCorrect[2] && tracksCorrect[3];
+	}
+	//Check if the set of notes creates a specific chord:
+	//1. Subtract the same number from all the notes such that the lowest note becomes a 0
+	//2. Take all the notes mod 12
+	//3. After this, there will be only:
+		//three shapes to check for that make the original set of notes a major chord: {0, 4, 7}, {0, 3, 8} and {0, 5, 9}
+		//three shapes to check for that make the original set of notes a minor chord: {0, 3, 7}, {0, 4, 9} and {0, 5, 8}
+		//two shapes to check for that make the original set of notes a power chord: {0, 7} and {0, 5}
+	bool IsMajorOrMinorChord(int[] _notes)
+	{
+		if(_notes == null || _notes.Length < 3)
+		{
+			return false;
+		}
+		int[] notes = _notes.ToArray();
+		//Lowest note in the array
+		int lowestNote = notes.Min();
+		//Subtract the lowest note from all the notes so that the lowest note becomes 0 without changing the shape, then take all notes mod 12
+		for(int i = 0; i < notes.Length; i++)
+		{
+			notes[i] = (notes[i] - lowestNote) % 12;
+		}
+		notes = notes.Distinct().ToArray();
+		if(notes.Length != 3)
+		{
+			return false;
+		}
+		Array.Sort(notes);
+		return notes.SequenceEqual(new int[]{0, 4, 7}) || notes.SequenceEqual(new int[]{0, 3, 8}) || notes.SequenceEqual(new int[]{0, 5, 9}) ||
+		notes.SequenceEqual(new int[]{0, 3, 7}) || notes.SequenceEqual(new int[]{0, 4, 9}) || notes.SequenceEqual(new int[]{0, 5, 8});
+	}
+	bool IsPowerChord(int[] _notes)
+	{
+		if(_notes == null || _notes.Length < 2)
+		{
+			return false;
+		}
+		int[] notes = _notes.ToArray();
+		//Lowest note in the array
+		int lowestNote = notes.Min();
+		//Subtract the lowest note from all the notes so that the lowest note becomes 0 without changing the shape, then take all notes mod 12
+		for(int i = 0; i < notes.Length; i++)
+		{
+			notes[i] = (notes[i] - lowestNote) % 12;
+		}
+		notes = notes.Distinct().ToArray();
+		if(notes.Length != 2)
+		{
+			return false;
+		}
+		Array.Sort(notes);
+		return notes.SequenceEqual(new int[]{0, 7}) || notes.SequenceEqual(new int[]{0, 5});
+	}
+	int[] GetNotesFromColumnOfGrid(List<List<Button>> grid, int column)
+	{
+		List<int> workingList = new List<int>();
+		for(int i = 0; i < grid.Count; i++)
+		{
+			if(grid[i][column].state)
+			{
+				workingList.Add(i);
+			}
+		}
+		return workingList.ToArray();
+	}
+	int[] GetColumnsAtTheStartOfGroups()
+	{
+		List<int> workingList = new List<int>();
+		for(int i = 0; i < buttonSpacing.Length; i++)
+		{
+			if(buttonSpacing[i] == ' ')
+			{
+				workingList.Add(i - buttonSpacing.Remove(i).Count(c => c == ' '));
+			}
+		}
+		workingList.Insert(0, 0);
+		return workingList.ToArray();
+	}
+	int NumberOfColumns()
+	{
+		return buttonSpacing.Count(c => c == 'b');
+	}
+	//Return a copy of the input grid where the row lengths are truncated to the number of currently visible columns on the module
+	//This is because if the user enters notes towards the end of the bar and then decreases the number of columns so that said notes are no longer part of the bar,
+	//the module still remembers them so that it can bring them back if the number of buttons is increased again.
+	//However, we don't want these notes that aren't currently visible to be taken into account when the module checks our work.
+	List<List<Button>> truncateGrid(List<List<Button>> grid)
+	{
+		int cols = NumberOfColumns();
+		return grid.Select(x => x.Take(cols).ToList()).ToList();
+	}
+	int[] CountNotesPerColumn(List<List<Button>> grid)
+	{
+		int[] WorkingArray = new int[NumberOfColumns()];
+		for(int i = 0; i < WorkingArray.Length; i++)
+		{
+			WorkingArray[i] = 0;
+		}
+		foreach(List<Button> row in truncateGrid(grid))
+		{
+			for(int i = 0; i < row.Count; i++)
+			{
+				WorkingArray[i] += row[i].state ? 1 : 0;
+			}
+		}
+		return WorkingArray;
+	}
+	int CountOccupiedColumns(List<List<Button>> grid)
+	{
+		return CountNotesPerColumn(grid).Count(n => n != 0);
+	}
+	int[] OccupiedColumnIndices(List<List<Button>> grid)
+	{
+		List<int> workingList = new List<int>();
+		int[] notesPerColumn = CountNotesPerColumn(grid);
+		for (int i = 0; i < NumberOfColumns(); i++)
+		{
+			if(notesPerColumn[i] != 0)
+			{
+				workingList.Add(i);
+			}
+		}
+		return workingList.ToArray();
+	}
+	int[] CountNotesPerRow(List<List<Button>> grid)
+	{
+		int[] WorkingArray = new int[grid.Count];
+		List<List<Button>> truncatedGrid = truncateGrid(grid);
+		for(int i = 0; i < grid.Count; i++)
+		{
+			int workingInt = 0;
+			for(int j = 0; j < truncatedGrid[i].Count; j++)
+			{
+				workingInt += truncatedGrid[i][j].state ? 1 : 0;
+			}
+			WorkingArray[i] = workingInt;
+		}
+		return WorkingArray;
+	}
+	int CountOccupiedRows(List<List<Button>> grid)
+	{
+		return CountNotesPerRow(grid).Count(n => n != 0);
+	}
+	List<int> CountGapLengthsBWOccupiedColumns(List<List<Button>> grid, bool includeWraparound)
+	{
+		int[] notesPerColumn = CountNotesPerColumn(grid);
+		List<int> workingList = new List<int>();
+		int place = 0;
+		int workingInt = 0;
+		while (notesPerColumn[place] == 0)
+		{
+			place++;
+			workingInt++;
+			if(!(place < notesPerColumn.Length))
+			{
+				return workingList;
+			}
+		}
+		workingList.Add(workingInt);
+		while(place < notesPerColumn.Length)
+		{
+			workingInt = 0;
+			place++;
+			if(!(place < notesPerColumn.Length))
+			{
+				workingList.Add(0);
+				break;
+			}
+			while(notesPerColumn[place] == 0)
+			{
+				workingInt++;
+				place++;
+				if(!(place < notesPerColumn.Length))
+				{
+					break;
+				}
+			}
+			workingList.Add(workingInt);
+		}
+		workingList[0] += workingList[workingList.Count - 1];
+		workingList.RemoveAt(workingList.Count - 1);
+		if(!includeWraparound)
+		{
+			workingList.RemoveAt(0);
+		}
+		return workingList;
+	}
+	void Log(string message)
+	{
+		Debug.Log($"[Genre Recreation #{moduleId}] {message}");
 	}
 }

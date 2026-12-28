@@ -1380,7 +1380,7 @@ Transform:
   m_PrefabInternal: {fileID: 100100000}
   m_GameObject: {fileID: 1702069470200086}
   m_LocalRotation: {x: 0.5, y: 0.5, z: -0.5, w: 0.5}
-  m_LocalPosition: {x: 0.0784, y: 0.012, z: 0.0183}
+  m_LocalPosition: {x: 0.0784, y: 0.012, z: 0.0185}
   m_LocalScale: {x: 0.43833485, y: 0.547919, z: 0.43833485}
   m_Children: []
   m_Father: {fileID: 4755148578947356}
@@ -4028,7 +4028,7 @@ TextMesh:
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_GameObject: {fileID: 1702069470200086}
-  m_Text: genre name goes here
+  m_Text: Hyper-Progressive Craftstep
   m_OffsetZ: 0
   m_CharacterSize: 0.001
   m_LineSpacing: 1
@@ -4705,6 +4705,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Audio: {fileID: 114624627642267896}
+  Module: {fileID: 114153647472619020}
   audioSource: {fileID: 82040811902941274}
   SettingButtons:
   - {fileID: 114785762406069474}
@@ -4829,9 +4830,63 @@ MonoBehaviour:
   - {fileID: 8300000, guid: c4d623be7b6d30b4eb2347b2e485d193, type: 3}
   - {fileID: 8300000, guid: 79aaadcbc43d8654b98d321f1a1c1986, type: 3}
   - {fileID: 8300000, guid: aa0609b24aeac684aa978b06701ea1a7, type: 3}
-  ClarinetSounds: []
-  OrganSounds: []
-  DistGuitSounds: []
+  ClarinetSounds:
+  - {fileID: 8300000, guid: aa5022cd7ea955341a9a43e32dff611f, type: 3}
+  - {fileID: 8300000, guid: b1ee048cce660624da0954d3f4309b44, type: 3}
+  - {fileID: 8300000, guid: ef5770cd263a70640a71ade256396f23, type: 3}
+  - {fileID: 8300000, guid: 9ade2537f6364c94fb146e14ba4970cc, type: 3}
+  - {fileID: 8300000, guid: cc7a2de377b465241896946bd5994a94, type: 3}
+  - {fileID: 8300000, guid: 1f7963a4e649cfd40b9fe7d777a71d34, type: 3}
+  - {fileID: 8300000, guid: 8bd5745cee29e314f91832251c36f3c9, type: 3}
+  - {fileID: 8300000, guid: 9c7751b32f961254eb5d3a31a8e47199, type: 3}
+  - {fileID: 8300000, guid: fb9f6a6cb4ea1df4d9b8b561fdc05eb0, type: 3}
+  - {fileID: 8300000, guid: 3176a6f377aecd046bcb35297b846d61, type: 3}
+  - {fileID: 8300000, guid: 8db5f0a2f798f964ebabe61654fe3321, type: 3}
+  - {fileID: 8300000, guid: 55a9ae6106a20ba42bf1b80ea6792112, type: 3}
+  - {fileID: 8300000, guid: fdb44314071f293409221636db2441b0, type: 3}
+  - {fileID: 8300000, guid: 5b6bebf0753d6db448e0eec29ccf901a, type: 3}
+  - {fileID: 8300000, guid: b761bc7b66201734581ead3fa07d5d9b, type: 3}
+  - {fileID: 8300000, guid: 7e88447e09ce51140967685ea0a6b313, type: 3}
+  - {fileID: 8300000, guid: d745dc6b9b27966448bccaf640572799, type: 3}
+  - {fileID: 8300000, guid: 91a3131722e0027468ae066a393fd9b9, type: 3}
+  OrganSounds:
+  - {fileID: 8300000, guid: 07115fb3f7548f24a8f4e81efbf81d8e, type: 3}
+  - {fileID: 8300000, guid: 31feb2b91005ea141a80b473e0ed2b01, type: 3}
+  - {fileID: 8300000, guid: 88a5bf94550e7f8459d197b777ce5c07, type: 3}
+  - {fileID: 8300000, guid: 9449ea565612b174fb53ff941656fafd, type: 3}
+  - {fileID: 8300000, guid: a8c250de3e51e354b9076ed2a64fc7ab, type: 3}
+  - {fileID: 8300000, guid: 07c3f0fa65dda1246bb598d5d2103698, type: 3}
+  - {fileID: 8300000, guid: 9140a69b2125e8b489e79ad4cde1c4bc, type: 3}
+  - {fileID: 8300000, guid: 1fc62de24df075f4db0f67c9cfc97cb8, type: 3}
+  - {fileID: 8300000, guid: 024d08cb4b0409a4d8057ff2c1a2bbf4, type: 3}
+  - {fileID: 8300000, guid: 0d02ac4a5912e044e9539c6f155a7c88, type: 3}
+  - {fileID: 8300000, guid: 4548e279c2112ad41a43836da18709e7, type: 3}
+  - {fileID: 8300000, guid: 839a4423e90c82442af0487205dd3e45, type: 3}
+  - {fileID: 8300000, guid: 0d67059a53d1ff74ba720402d64106e9, type: 3}
+  - {fileID: 8300000, guid: 849fb113806170c42be4e77a4085cb21, type: 3}
+  - {fileID: 8300000, guid: 850b87fa53d209047bddc674352dabe5, type: 3}
+  - {fileID: 8300000, guid: e40a148f874027747a5d91289d998df9, type: 3}
+  - {fileID: 8300000, guid: c3089c6978f86d24bb06fa3cada5a178, type: 3}
+  - {fileID: 8300000, guid: 1ab3ac1daf9c76e49bffa2276f41e291, type: 3}
+  DistGuitSounds:
+  - {fileID: 8300000, guid: c41ccc55fd47e0c488b8561ce0777ede, type: 3}
+  - {fileID: 8300000, guid: 2b53373c9e1129046bd12355dbc33f01, type: 3}
+  - {fileID: 8300000, guid: c03cd981bac03e046badfbc66ad13a28, type: 3}
+  - {fileID: 8300000, guid: 19ac6119d61776d4380652d2ff101ceb, type: 3}
+  - {fileID: 8300000, guid: 0ddb80577e2e78d4eb8431e76badb145, type: 3}
+  - {fileID: 8300000, guid: 8471379033efa61499820ab754d93ae3, type: 3}
+  - {fileID: 8300000, guid: 62a7624b3c95ad24cb72bc25328d8288, type: 3}
+  - {fileID: 8300000, guid: 5dd4db596f7c68a4490e8c34087d3cb3, type: 3}
+  - {fileID: 8300000, guid: 412e4e738b500884195a120bed627f6b, type: 3}
+  - {fileID: 8300000, guid: 17da3c6be79de594f8f9d6c962ba2c71, type: 3}
+  - {fileID: 8300000, guid: 0f5ed6fe128e1a6488cbb05e6421f18f, type: 3}
+  - {fileID: 8300000, guid: a9c4232593d77fa40870f0f46165974c, type: 3}
+  - {fileID: 8300000, guid: 1328591367630844c9f6991815aded9c, type: 3}
+  - {fileID: 8300000, guid: a3b94e3e7ac58484cbff36ae46d30b81, type: 3}
+  - {fileID: 8300000, guid: e2512b519ee542e4da46a0af63fa3ba3, type: 3}
+  - {fileID: 8300000, guid: e669c6650eb3ee84b9dce8ddc28dbeb2, type: 3}
+  - {fileID: 8300000, guid: 87580a53cb85c954e8953a9baf8d18e7, type: 3}
+  - {fileID: 8300000, guid: 7c73997741804a94491722c6a256880e, type: 3}
   ChordsPianoSounds:
   - {fileID: 8300000, guid: c829854354736ca45b99469fc88d119a, type: 3}
   - {fileID: 8300000, guid: 78988e3737672c749a4fa33c9e6d307c, type: 3}
@@ -4851,8 +4906,44 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 35015dfedc5b7dd4b8620ea98e1e8a9f, type: 3}
   - {fileID: 8300000, guid: 99c8d9e92cf367f4094437c63b01a463, type: 3}
   - {fileID: 8300000, guid: 10fd6e7938370214097f98f226f40208, type: 3}
-  BassGuitSounds: []
-  UprightSounds: []
+  BassGuitSounds:
+  - {fileID: 8300000, guid: 420f514a7aed7e849b545d3e6ce079c3, type: 3}
+  - {fileID: 8300000, guid: dc18c1eb86ea17f48a6a76d0f2a00393, type: 3}
+  - {fileID: 8300000, guid: 3825b0048c861fc4cb5f5ca38d5191bb, type: 3}
+  - {fileID: 8300000, guid: ab86958cb64062942acf8e6b19bc60fc, type: 3}
+  - {fileID: 8300000, guid: 813a8cb1baa9af54fac40be57e4f819d, type: 3}
+  - {fileID: 8300000, guid: 2caae13c2c549fa43a5324c6d8288631, type: 3}
+  - {fileID: 8300000, guid: f2a9b8fb02d36a446b934e392e413b13, type: 3}
+  - {fileID: 8300000, guid: ef301322e9843de4185c4b430db02aa8, type: 3}
+  - {fileID: 8300000, guid: 9b753981ca8ed994780bfe29e20cb168, type: 3}
+  - {fileID: 8300000, guid: fb75eaef7419e404d90b3cd02098ea9d, type: 3}
+  - {fileID: 8300000, guid: 48c6c4d768c4d4449a152379609bd731, type: 3}
+  - {fileID: 8300000, guid: 542caa33716d5034fad61aa981220fcd, type: 3}
+  - {fileID: 8300000, guid: 02e8cf9053e645341ae289ff56e78a1a, type: 3}
+  - {fileID: 8300000, guid: f0bad2c8c4f99d84b8cdd13945fb0c1c, type: 3}
+  - {fileID: 8300000, guid: e5961eadaadbeab46ad3cd58642c52d8, type: 3}
+  - {fileID: 8300000, guid: d165e8c9e2ac1d143901c493505abed4, type: 3}
+  - {fileID: 8300000, guid: 568edc0deda01f04eaec7c5a2c0db9e9, type: 3}
+  - {fileID: 8300000, guid: 4e2ddbbe2e83eb3448174e6da4bb0893, type: 3}
+  UprightSounds:
+  - {fileID: 8300000, guid: e2513352f26ed974d8201642e398da1e, type: 3}
+  - {fileID: 8300000, guid: f846674cc3f56a341a9ee0ffcde0c87b, type: 3}
+  - {fileID: 8300000, guid: 84487badece285147b0523278ad55dba, type: 3}
+  - {fileID: 8300000, guid: 50dd7b6690d5f09478caf9a6d4434d43, type: 3}
+  - {fileID: 8300000, guid: dfa41909b58c01c4ea104cab7cd00764, type: 3}
+  - {fileID: 8300000, guid: 837b1d4d257dad342905c968216ba817, type: 3}
+  - {fileID: 8300000, guid: 0095fc416c426be44a34c45373b76922, type: 3}
+  - {fileID: 8300000, guid: 067fd11130c230848bacb1ea42481a18, type: 3}
+  - {fileID: 8300000, guid: 1297d1ed585287c489492022e8e2fee7, type: 3}
+  - {fileID: 8300000, guid: 692cb8759f0d07145824cfbef076a6e9, type: 3}
+  - {fileID: 8300000, guid: c32a081ddee73034981b6aa72a18df71, type: 3}
+  - {fileID: 8300000, guid: c44fb2f44bd294945b64bafcb25017cd, type: 3}
+  - {fileID: 8300000, guid: 7c1e4877323c725418ef2f07a06a4e7b, type: 3}
+  - {fileID: 8300000, guid: 3155862d73afb924ea15ae1c40aa0ad6, type: 3}
+  - {fileID: 8300000, guid: 1893738f533ea4d438f8c35eb989d376, type: 3}
+  - {fileID: 8300000, guid: 672f00175dc03364480630028b86e00f, type: 3}
+  - {fileID: 8300000, guid: a916638dde586214ba9802d66bd4d932, type: 3}
+  - {fileID: 8300000, guid: 873cce52eb38cfe4badf0bb6744d7db8, type: 3}
   BassPianoSounds:
   - {fileID: 8300000, guid: 1194233b96bb67845ae34ee84cd89df8, type: 3}
   - {fileID: 8300000, guid: a565aa2a30a2bc04f8fc7f46e5b06965, type: 3}
@@ -4882,7 +4973,16 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 6a017ce97fb94514194cac083bef040a, type: 3}
   - {fileID: 8300000, guid: 808f54f49f24b3d4b8214792a13468bc, type: 3}
   - {fileID: 8300000, guid: 7d1e8eb3dbc4e9c48ab7bda420acf32c, type: 3}
-  ElecDrumsSounds: []
+  ElecDrumsSounds:
+  - {fileID: 8300000, guid: d96278fc7dd7def488dfc2de8a5dfb45, type: 3}
+  - {fileID: 8300000, guid: 7d914d9e05294734f9f8e0b194484652, type: 3}
+  - {fileID: 8300000, guid: 447f61298bfa88a438eb2f4363ab7674, type: 3}
+  - {fileID: 8300000, guid: 07d91c29084a5d647ad631bbb3066511, type: 3}
+  - {fileID: 8300000, guid: 7086d22f7437ece479b52a28779780b5, type: 3}
+  - {fileID: 8300000, guid: b0f29800525d82f47b9de9b00cf89bc0, type: 3}
+  - {fileID: 8300000, guid: 1666772098ff7b349886635182271d55, type: 3}
+  - {fileID: 8300000, guid: 97de73a77c780ed4f90a810247b27803, type: 3}
+  - {fileID: 8300000, guid: d7a941531406ee9459a930b783079c6f, type: 3}
 --- !u!114 &114426589742543120
 MonoBehaviour:
   m_ObjectHideFlags: 1
