@@ -224,7 +224,10 @@ public class GenreRecreationScript : MonoBehaviour {
 			return false;
 		};
 		MasterSwitch.OnInteract += delegate(){
-			SwitchButtonStates = Check();
+			if(!moduleSolved)
+			{
+				SwitchButtonStates = Check();
+			}
 			if(playCoroutine == null)
 			{
 				//Set each switch button's icon to the relevant one
@@ -615,8 +618,9 @@ public class GenreRecreationScript : MonoBehaviour {
 		if(solveOnNextLoop)
 		{
 			Module.HandlePass();
+			moduleSolved = true;
 			Log("Module solved.");
-			return null;
+			return new bool[]{true, true, true, true};
 		}
 		bool[] tracksCorrect = new bool[4];
 		bool trackCorrect;
