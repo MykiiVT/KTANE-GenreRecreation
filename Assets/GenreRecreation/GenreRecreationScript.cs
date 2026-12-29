@@ -224,6 +224,7 @@ public class GenreRecreationScript : MonoBehaviour {
 			return false;
 		};
 		MasterSwitch.OnInteract += delegate(){
+			SwitchButtonStates = Check();
 			if(playCoroutine == null)
 			{
 				//Set each switch button's icon to the relevant one
@@ -250,6 +251,16 @@ public class GenreRecreationScript : MonoBehaviour {
 			return false;
 		};
 		selectedSounds = new AudioClip[][]{LeadPianoSounds, ChordsPianoSounds, BassPianoSounds, AcouDrumsSounds};
+		soundsByType = new AudioClip[][][]{
+		//Lead sounds
+		new AudioClip[][]{null, TrumpetSounds, VocalistSounds, CleanGuitSounds, CleanGuitSounds, CleanGuitSounds},
+		//Chords sounds
+		new AudioClip[][]{null, ClarinetSounds, ChordsPianoSounds, DistGuitSounds, OrganSounds, DistGuitSounds},
+		//Bass sounds
+		new AudioClip[][]{null, UprightSounds, BassGuitSounds, BassGuitSounds, BassGuitSounds, BassGuitSounds},
+		//Drums sounds
+		new AudioClip[][]{null, AcouDrumsSounds, ElecDrumsSounds, AcouDrumsSounds, AcouDrumsSounds, AcouDrumsSounds}
+		};
 	}
 	KMSelectable ModuleSelectable;
 	public GameObject SequencerButton;
@@ -269,6 +280,9 @@ public class GenreRecreationScript : MonoBehaviour {
 	public AudioClip[] BassPianoSounds;
 	public AudioClip[]AcouDrumsSounds;
 	public AudioClip[] ElecDrumsSounds;
+	AudioClip[][][] soundsByType;
+	bool moduleSolved = false;
+	bool solveOnNextLoop = false;
 	AudioClip[][] selectedSounds;
 	Coroutine playCoroutine;
 	public class Button {
@@ -282,7 +296,6 @@ public class GenreRecreationScript : MonoBehaviour {
 			set
 			{
 				_state = value;
-				//Debug.Log(gameObject.name);
 				gameObject.GetComponent<Renderer>().material = SharedMats[value ? 1 : 0];
 			}
 		}
@@ -318,7 +331,7 @@ public class GenreRecreationScript : MonoBehaviour {
 						sum == 5 || sum == 9 ? 3 :
 						sum == 6 || sum == 7 ? 4 : 5;
 		Log($"The genre name is {GenreText.text}.");
-		Log($"The correct banks are {String.Join(", ", CorrectBanks.Select(x => x.ToString()).ToArray())}.");
+		Log($"The correct banks for each track from top to bottom are {String.Join(", ", CorrectBanks.Select(x => x.ToString()).ToArray())}.");
 	}
 	string buttonSpacing;
 	float Hsteps;
@@ -390,7 +403,6 @@ public class GenreRecreationScript : MonoBehaviour {
 
 		//Work out how many horizontal "steps" are needed for the button grid; a button takes up 4 steps, a space takes 1
 		Hsteps = (4 * buttonSpacing.Count(c => c == 'b'))+(buttonSpacing.Count(c => c == ' '));
-		//Debug.Log($"There are {Hsteps} horizontal steps.");
 		foreach(List<Button> list in ButtonGrids[parent])
 		{
 			foreach(Button button in list)
@@ -424,7 +436,6 @@ public class GenreRecreationScript : MonoBehaviour {
 			{
 				if(buttonSpacing[place] != 'b' && buttonSpacing[place] != ' ')
 				{
-					//Debug.Log($"buttonSpacing string contains unexpected character {buttonSpacing[i]}. Aborting button grid generation.");
 					return;
 				}
 				else if(buttonSpacing[place] == 'b')
@@ -453,7 +464,6 @@ public class GenreRecreationScript : MonoBehaviour {
 							Audio.PlaySoundAtTransform(ButtonObj.sound.name, ModuleSelectable.transform);
 						}
 						ButtonObj.state = !ButtonObj.state;
-						//Debug.Log($"The button states are {String.Join(", ", ButtonList.Where((a, b) => b < buttonSpacing.Count(c => c == 'b')).Select(x => x.state.ToString()).ToArray())}");
 						return false;
 					};
 					currentButton.GetComponent<Renderer>().material = ButtonMats[ButtonObj.state ? 1 : 0];
@@ -469,8 +479,6 @@ public class GenreRecreationScript : MonoBehaviour {
 				}
 			}
 		}
-		
-		//Debug.Log($"There are {ButtonGrids[parent].Count} rows.");
 	}
 	void GenerateButtonGrids()
 	{
@@ -533,8 +541,19 @@ public class GenreRecreationScript : MonoBehaviour {
 						);
 				}
 			}
-			CorrectBanks[1] = 3;
-			check();
+			if(!moduleSolved)
+			{
+				bool[] checkArray = Check();
+				if(checkArray != null)
+				{
+					if(checkArray[0] && checkArray[1] && checkArray[2] && checkArray[3])
+					{
+						solveOnNextLoop = true;
+						selectedSounds = new AudioClip[][]{soundsByType[0][CorrectBanks[0]], soundsByType[1][CorrectBanks[1]], soundsByType[2][CorrectBanks[2]], soundsByType[3][CorrectBanks[3]]};
+						GenerateButtonGrids();
+					}
+				}
+			}
 		}
 	}
 	IEnumerator StackPlayAndDestroy(List<AudioClip> clips)
@@ -591,8 +610,14 @@ public class GenreRecreationScript : MonoBehaviour {
 		finalClip.SetData(combinedData, 0);
 		return finalClip;
 	}
-	bool check()
+	bool[] Check()
 	{
+		if(solveOnNextLoop)
+		{
+			Module.HandlePass();
+			Log("Module solved.");
+			return null;
+		}
 		bool[] tracksCorrect = new bool[4];
 		bool trackCorrect;
 		//Check Lead track
@@ -621,7 +646,6 @@ public class GenreRecreationScript : MonoBehaviour {
 					}
 				}
 				trackCorrect = notesPerColumn.All(x => x == 0 || x == 1) && Mathf.RoundToInt(100 * (float)CountOccupiedColumns(ButtonGrids[0]) / (float)NumberOfColumns()) >= 30 ? trackCorrect : false;
-				//Debug.Log((float)CountOccupiedColumns(ButtonGrids[0]) / (float)NumberOfColumns());
 				break;
 			case 4:
 				//At most, 50% of the columns in the Lead track may be occupied. Where possible, at least 3 columns must be occupied. Where 3 columns exceeds 50%, as many columns as possible should be occupied without exceeding 50%.
@@ -732,15 +756,307 @@ public class GenreRecreationScript : MonoBehaviour {
 				break;
 			case 4:
 				//The Chords instrument is an electric organ, and it must only play major or minor triads. There should be at least one occupied column per group, but all columns at the start of a group in this track should be empty.
+				columnsAtGroupStarts = GetColumnsAtTheStartOfGroups();
+				occupiedColumnIndices = OccupiedColumnIndices(ButtonGrids[1]);
+				int colsPerGroup = GetColumnsPerGroup();
+				int groupNumber = 0;
+				if(occupiedColumnIndices.Length < columnsAtGroupStarts.Length)
+				{
+					trackCorrect = false;
+					break;
+				}
+				foreach(int i in occupiedColumnIndices)
+				{
+					if(columnsAtGroupStarts.Contains(i))
+					{
+						trackCorrect = false;
+						break;
+					}
+					if(!IsMajorOrMinorChord(GetNotesFromColumnOfGrid(ButtonGrids[1], i)))
+					{
+						trackCorrect = false;
+						break;
+					}
+					if(i < colsPerGroup * groupNumber || i >= colsPerGroup * (groupNumber + 1))
+					{
+						trackCorrect = false;
+						break;
+					}
+					groupNumber++;
+				}
 				break;
 			case 5:
-				//The Chords instrument is a distorted electric guitar. It must only play power chords, and at least 20% of columns must be occupied.
+				//The Chords instrument is a distorted electric guitar. It must only play power chords, and at least 40% of columns must be occupied.
+				if(Mathf.RoundToInt(100 * (float)CountOccupiedColumns(ButtonGrids[1]) / (float)NumberOfColumns()) < 40)
+				{
+					trackCorrect = false;
+					break;
+				}
+				foreach(int i in OccupiedColumnIndices(ButtonGrids[1]))
+				{
+					if(!IsPowerChord(GetNotesFromColumnOfGrid(ButtonGrids[1], i)))
+					{
+						trackCorrect = false;
+						break;
+					}
+				}
 				break;
 		}
 		tracksCorrect[1] = trackCorrect;
-		Debug.Log(trackCorrect);
 
-		return tracksCorrect[0] && tracksCorrect[1] && tracksCorrect[2] && tracksCorrect[3];
+		//Check Bass track
+		trackCorrect = true;
+		switch(CorrectBanks[2])
+		{
+			case 1:
+				//Occupied columns in the Bass track must be evenly spaced. At least 3 columns should be occupied.
+				if(CountOccupiedColumns(ButtonGrids[2]) < 3)
+				{
+					trackCorrect = false;
+					break;
+				}
+				List<int> gapLengths = CountGapLengthsBWOccupiedColumns(ButtonGrids[2], true);
+				//Skip the first index to ignore wraparound
+				for(int i = 1; i < gapLengths.Count; i++)
+				{
+					if(gapLengths[i] != gapLengths[1])
+					{
+						trackCorrect = false;
+						break;
+					}
+				}
+				int[] occupiedColIndices = OccupiedColumnIndices(ButtonGrids[2]);
+				//Check if there are any empty columns that could still be occupied without breaking the current even spacing
+				//If so, the track is invalid
+				if(occupiedColIndices[0] > gapLengths[1] || gapLengths[0] - occupiedColIndices[0] > gapLengths[1])
+				{
+					trackCorrect = false;
+				}
+				break;
+			case 2:
+				//For each occupied column in the chords track, take the bottommost active note.
+				//This is the set of notes allowed in the Bass track(notes on the same button of either track are taken as the same note).
+				//At least 30% of columns should be occupied, and no column should contain more than one note.
+				if(Mathf.RoundToInt(100 * (float)CountOccupiedColumns(ButtonGrids[2]) / (float)NumberOfColumns()) < 30)
+				{
+					trackCorrect = false;
+					break;
+				}
+				List<int> allowedNotes = new List<int>();
+				foreach(int i in OccupiedColumnIndices(ButtonGrids[1]))
+				{
+					allowedNotes.Add(GetNotesFromColumnOfGrid(ButtonGrids[1], i).Min());
+				}
+				foreach(int i in OccupiedColumnIndices(ButtonGrids[2]))
+				{
+					int[] columnNotes = GetNotesFromColumnOfGrid(ButtonGrids[2], i);
+					if(columnNotes.Length > 1)
+					{
+						trackCorrect = false;
+						break;
+					}
+					else if(columnNotes.Length == 1)
+					{
+						if(!allowedNotes.Contains(columnNotes[0]))
+						{
+							trackCorrect = false;
+							break;
+						}
+					}
+				}
+				break;
+			case 3:
+				//At least 5 rows in the Bass track must be occupied.
+				if(CountOccupiedRows(ButtonGrids[2]) < 5)
+				{
+					trackCorrect = false;
+				}
+				break;
+			case 4:
+				//In the Bass track, only the first column in odd-numbered groups may be occupied, and even-numbered groups must begin with an empty column. At least 50% of groups must contain an occupied column.
+				//A little bit weird to implement because the odd-numbered groups are indexed at even indices and vice versa
+				int[] notesPerColumn = CountNotesPerColumn(ButtonGrids[2]);
+				int colsPerGroup = GetColumnsPerGroup();
+				int[] columnsAtGroupStarts = GetColumnsAtTheStartOfGroups();
+				int occupiedGroups = 0;
+				for(int i = 0; i < columnsAtGroupStarts.Length; i++)
+				{
+					bool groupOccupied = false;
+					for(int j = i * colsPerGroup; j < (i + 1) * colsPerGroup; j++)
+					{
+						if(notesPerColumn[j] != 0)
+						{
+							groupOccupied = true;
+						}
+					}
+					if(groupOccupied)
+					{
+						occupiedGroups++;
+					}
+					//If the current group is ODD
+					if(i % 2 == 0)
+					{
+						//If any columns other than the first in the group are occupied, the track is invalid
+						for(int j = (i * colsPerGroup) + 1; j < ((i + 1) * colsPerGroup); j++)
+						{
+							if(notesPerColumn[j] != 0)
+							{
+								trackCorrect = false;
+								break;
+							}
+						}
+					}
+					//If the current group is EVEN
+					else
+					{
+						//If the first column in the group is occupied, the track is invalid
+						if(notesPerColumn[i * colsPerGroup] != 0)
+						{
+							trackCorrect = false;
+							break;
+						}
+					}
+				}
+				if(Mathf.RoundToInt(100 * (float)occupiedGroups / (float)columnsAtGroupStarts.Length) < 50)
+				{
+					trackCorrect = false;
+				}
+				break;
+			case 5:
+				//Every column in the Bass track must contain exactly one note.
+				if(CountNotesPerColumn(ButtonGrids[2]).Any(x => x != 1))
+				{
+					trackCorrect = false;
+				}
+				break;
+		}
+		tracksCorrect[2] = trackCorrect;
+
+		//Check Drums track
+		//0. Kick
+		//1. Snare
+		//2. Closed Hi-Hat
+		//3. Open Hi-Hat
+		//4. Low Tom
+		//5. Mid Tom
+		//6. High Tom
+		//7. Ride
+		//8. Crash
+		trackCorrect = true;
+		switch(CorrectBanks[3])
+		{
+			case 1:
+				//If the Drums use this bank, the top number of the time signature must be an odd number greater than 3. The ride cymbal must, and must only, appear at the start of every group.
+				if(!(int.Parse(SettingTexts[1].text) > 3 && int.Parse(SettingTexts[1].text) % 2 == 1))
+				{
+					trackCorrect = false;
+					break;
+				}
+				int[] columnsStartingGroups = GetColumnsAtTheStartOfGroups();
+				if(!(columnsStartingGroups.All(x => GetNotesFromColumnOfGrid(ButtonGrids[3], x).Contains(7)) && CountNotesPerRow(ButtonGrids[3])[7] == columnsStartingGroups.Length))
+				{
+					trackCorrect = false;
+				}
+				break;
+			case 2:
+				//The snare Drum, if applicable, must, and must only, appear in the first column of every even-numbered group.
+				int noOfGroups = GetColumnsAtTheStartOfGroups().Length;
+				if(CountNotesPerRow(ButtonGrids[3])[1] != (noOfGroups % 2 == 0 ? noOfGroups / 2 : (noOfGroups - 1) / 2))
+				{
+					trackCorrect = false;
+					break;
+				}
+				for(int i = 1; i < noOfGroups; i += 2)
+				{
+					if(i * GetColumnsPerGroup() < NumberOfColumns())
+					{
+						if(!GetNotesFromColumnOfGrid(ButtonGrids[3], i * GetColumnsPerGroup()).Contains(1))
+						{
+							trackCorrect = false;
+							break;
+						}
+					}
+				}
+				break;
+			case 3:
+				//Columns containing a kick Drum must be evenly spaced, and there should be at least twice as many columns containing a closed and/or open hi-hat as there are columns containing a kick. At least 60% of columns in this track should be occupied.
+				int[] kickDrumsRow = new int[NumberOfColumns()];
+				List<int> kickDrumIndices = new List<int>();
+				for(int i = 0; i < kickDrumsRow.Length; i++)
+				{
+					kickDrumsRow[i] = 0;
+					if(ButtonGrids[3][0][i].state)
+					{
+						kickDrumsRow[i] = 1;
+						kickDrumIndices.Add(i);
+					}
+				}
+				List<int> kickDrumSpacing = CountGapLengths(kickDrumsRow, true);
+				if(kickDrumSpacing.Count > 1)
+				{
+					for(int i = 1; i < kickDrumSpacing.Count; i++)
+					{
+						if(kickDrumSpacing[i] != kickDrumSpacing[1])
+						{
+							trackCorrect = false;
+							break;
+						}
+					}
+					//Check if there are any columns that could still contain a kick without breaking the current even spacing
+					//If so, the track is invalid
+					if(kickDrumIndices[0] > kickDrumSpacing[1] || kickDrumSpacing[0] - kickDrumIndices[0] > kickDrumSpacing[1])
+					{
+						trackCorrect = false;
+						break;
+					}
+				}
+				//Run an element-wise OR on the closed and open hi-hat rows, then check if the number of truths is twice as many as the number of kicks
+				int hiHatCount = 0;
+				for(int i = 0; i < kickDrumsRow.Length; i++)
+				{
+					if(ButtonGrids[3][2][i].state || ButtonGrids[3][3][i].state)
+					{
+						hiHatCount++;
+					}
+				}
+				if(hiHatCount < 2 * kickDrumIndices.Count)
+				{
+					trackCorrect = false;
+					break;
+				}
+				if(Mathf.Round(100 * (float)CountOccupiedColumns(ButtonGrids[3]) / (float)kickDrumsRow.Length) < 60)
+				{
+					trackCorrect = false;
+				}
+				break;
+			case 4:
+				//The Drums track must have at least one instance of two adjacent columns both containing the same tom drum.
+				trackCorrect = false;
+				int noOfCols = NumberOfColumns();
+				int[] array = new int[noOfCols];
+				for(int i = 4; i < 7; i++)
+				{
+					for(int j = 0; j < noOfCols; j++)
+					{
+						array[j] = ButtonGrids[3][i][j].state ? 1 : 0;
+					}
+					if(CountGapLengths(array, false).Contains(0))
+					{
+						trackCorrect = true;
+					}
+				}
+				break;
+			case 5:
+				//At least 30% of all buttons in the Drums track must be bright.
+				if(Mathf.RoundToInt(100 * (float)CountNotesPerColumn(ButtonGrids[3]).Sum() / (float)(NumberOfColumns() * ButtonGrids[3].Count)) < 30)
+				{
+					trackCorrect = false;
+				}
+				break;
+		}
+		tracksCorrect[3] = trackCorrect;
+
+		return new bool[]{tracksCorrect[0], tracksCorrect[1], tracksCorrect[2], tracksCorrect[3]};
 	}
 	//Check if the set of notes creates a specific chord:
 	//1. Subtract the same number from all the notes such that the lowest note becomes a 0
@@ -819,6 +1135,19 @@ public class GenreRecreationScript : MonoBehaviour {
 		workingList.Insert(0, 0);
 		return workingList.ToArray();
 	}
+	int GetColumnsPerGroup()
+	{
+		if(!buttonSpacing.Contains(' '))
+		{
+			return buttonSpacing.Length;
+		}
+		int place = 0;
+		while(buttonSpacing[place] == 'b' && (place + 1 < buttonSpacing.Length))
+		{
+			place++;
+		}
+		return place;
+	}
 	int NumberOfColumns()
 	{
 		return buttonSpacing.Count(c => c == 'b');
@@ -886,7 +1215,10 @@ public class GenreRecreationScript : MonoBehaviour {
 	}
 	List<int> CountGapLengthsBWOccupiedColumns(List<List<Button>> grid, bool includeWraparound)
 	{
-		int[] notesPerColumn = CountNotesPerColumn(grid);
+		return CountGapLengths(CountNotesPerColumn(grid), includeWraparound);
+	}
+	List<int> CountGapLengths(int[] notesPerColumn, bool includeWraparound)
+	{
 		List<int> workingList = new List<int>();
 		int place = 0;
 		int workingInt = 0;

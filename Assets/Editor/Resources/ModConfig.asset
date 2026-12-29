@@ -14,8 +14,23 @@ MonoBehaviour:
   id: GenreRecreation
   title: Genre Recreation
   author: MykiiVT
-  description: 
+  description: "Genre Recreation 1.0\nDon\u2019t worry, the assignment of those words
+    to their meanings is completely arbitrary.\n\nUse the sequencer to create a short
+    piece of music of the specified genre.\n\nModule ID: GenreRecreation\n\nFor Thunder725
+    as part of season 3 of KTANE Secret Santa!! I was actually going into this really
+    hoping to get Thunder, so I was very very lucky to have the privilege of being
+    her santa. To Thunder, I look up to you so much, and I really hope you enjoy my
+    reimagining of your module, Genre Divination!\n\nPrompt(by Thunder725):\nUsing
+    an existing module as a basis (maybe one of your own?), create a \"remix / redesign\":
+    Use the same base idea/prompt and put it in a new light. The goal is NOT to replace
+    the older one, or to do it \"better\": think of it as a music remixed into a new
+    genre, or a story transposed in a new setting.\r\n\r\nSome possible ways to think
+    about it: What would you do differently if you came up with the idea today? What
+    if the module became solo/interactive/work? Is there any way to interpret the
+    original idea (think outside the box)? What if it catered to different people
+    (casual, hardcore, TP...)?\n\nManual available here: TBD\n\nPlease let me know
+    about any bugs on discord at mykiivt :)\n---\nBuild 1.0 notes:\n- Initial release"
   version: 1.0
   outputFolder: build
   debugBuild: 0
-  previewImage: {fileID: 0}
+  previewImage: {fileID: 2800000, guid: 5776bb617bb92de4ab71ecf83b6b4931, type: 3}
