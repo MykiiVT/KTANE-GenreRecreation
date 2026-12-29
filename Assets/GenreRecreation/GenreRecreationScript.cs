@@ -322,7 +322,7 @@ public class GenreRecreationScript : MonoBehaviour {
 			//The correct bank for the first 3 tracks is just the bank number, so pick a bank and assign its number to the relevant index of CorrectBanks
 			CorrectBanks[i] = UnityEngine.Random.Range(1, 6);
 			int subNumber = UnityEngine.Random.Range(1, 6);
-			GenreText.text += AppendixBEATS[i][CorrectBanks[i]][subNumber];
+			GenreText.text = AppendixBEATS[-i + 2][CorrectBanks[i]][subNumber] + GenreText.text;
 			//Because the sum of the subnumbers is used to determine the drum bank
 			sum += subNumber;
 		}
